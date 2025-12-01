@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Model Research Analysis Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 0.95em;
+            margin-top: 15px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border: 2px solid transparent;
+            background: white;
+            color: #495057;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #f1f3f5;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-btn[data-model="perplexity"].active {
+            background: #2563EB;
+        }
+
+        .tab-btn[data-model="claude"].active {
+            background: #8B5CF6;
+        }
+
+        .tab-btn[data-model="grok"].active {
+            background: #EC4899;
+        }
+
+        .tab-btn[data-model="gpt"].active {
+            background: #10B981;
+        }
+
+        .content-area {
+            padding: 40px 30px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .executive-summary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-left: 5px solid;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .tab-btn[data-model="perplexity"].active ~ .executive-summary {
+            border-left-color: #2563EB;
+        }
+
+        .subsection {
+            margin-bottom: 20px;
+        }
+
+        .subsection-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .list-item {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+            color: #495057;
+        }
+
+        .list-item::before {
+            content: "▪ ";
+            margin-right: 10px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .metric-box {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .citation {
+            color: #2563EB;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9em;
+            margin: 0 2px;
+        }
+
+        .citation:hover {
+            color: #1e40af;
+            font-weight: 600;
+        }
+
+        .references {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-top: 3px solid #e9ecef;
+        }
+
+        .references h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .reference-item {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            line-height: 1.6;
+            color: #495057;
+            font-size: 0.95em;
+        }
+
+        .reference-item::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 10px;
+            margin-left: -20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .card-content {
+            color: #495057;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs-container {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+        }
+
+        .highlight-text {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .statistic {
+            color: #764ba2;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Multi-Model Research Analysis Portal</h1>
+            <p>Comprehensive Strategic Intelligence from Four Leading AI Models</p>
+            <p class="subtitle">Presented with Professional Excellence and Scholarly Rigor</p>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" data-model="perplexity">Perplexity</button>
+            <button class="tab-btn" data-model="claude">Claude</button>
+            <button class="tab-btn" data-model="grok">Grok</button>
+            <button class="tab-btn" data-model="gpt">GPT-4</button>
+        </div>
+
+        <div class="content-area">
+            <!-- PERPLEXITY TAB -->
+            <div id="perplexity" class="tab-content active">
+                <div class="section">
+                    <div class="executive-summary">
+                        <strong>Executive Intelligence Brief:</strong> Mr. Akunuri Murali, IAS (Retd), 2006-batch officer with three Master's degrees, is the Primary Gatekeeper and Chairperson of Telangana Education Commission (appointed September 2024). His defining achievement: transforming 31,000+ government schools through Nadu-Nedu program. He resigned from IAS citing discrimination against SC officers, fundamentally shaping his equity-first worldview <span class="citation">[1][2]</span>.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Professional Biography & Career</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Educational Background</div>
+                        <div class="list-item">Three Master's degrees (M.A. Linguistics, M.A. Mass Communication, M.A. Sociology)</div>
+                        <div class="list-item">M.Phil and Ph.D from Osmania University</div>
+                        <div class="list-item">M.Tech from NIT Warangal</div>
+                        <div class="list-item">Guided approximately 20 M.Phil and Ph.D students <span class="citation">[3]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Career Trajectory</div>
+                        <div class="metric-box">District Collector, Jayashankar Bhupalpally (2016-2018) - People-centric governance <span class="citation">[3]</span></div>
+                        <div class="metric-box">Director General, Telangana State Archives</div>
+                        <div class="metric-box">MD & Vice Chairman, Telangana Seed Development Corporation</div>
+                        <div class="metric-box">CEO, SERP - Mobilized <span class="statistic">10 million women</span> into SHGs <span class="citation">[3]</span></div>
+                        <div class="metric-box">National Programme Manager, UNDP South Asia Poverty Alleviation Project</div>
+                        <div class="metric-box">Advisor to Government of Laos (World Bank)</div>
+                        <div class="metric-box">Director, MGNREGA (AP)</div>
+                        <div class="metric-box">Advisor (Infrastructure), School Education Department, AP (2019-2022) - Transformed <span class="statistic">31,000+ schools</span> through Nadu-Nedu <span class="citation">[2]</span></div>
+                        <div class="metric-box">Chairperson, TEC (September 2024-present) <span class="citation">[7]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Key Achievement</div>
+                        <div class="metric-box">Nadu-Nedu program - A comprehensive school transformation initiative covering <span class="statistic">52 aspects</span> from infrastructure to learning outcomes. Originated from Murali's conceptualization and scaled to 31,000+ schools <span class="citation">[2]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Current Role at TEC</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Official Responsibilities</div>
+                        <div class="metric-box">TEC mandate covers "pre-primary to university including technical education". The commission advises on policy-making and works as a think-tank, conducting wide stakeholder consultations to formulate recommendations <span class="citation">[8][9]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Relationship with JNTU</div>
+                        <div class="list-item">Alumnus of UCESTH (University College of Engineering Science & Technology, Hyderabad) under JNTU system</div>
+                        <div class="list-item">Conducted stakeholder consultation at JNTUH in September 2025</div>
+                        <div class="list-item">Met with VC Dr. T. Kishen Kumar Reddy and heard from principals, faculty, staff, and students</div>
+                        <div class="list-item">"Reflected on the campus's transformation" during visit <span class="citation">[3]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Decision-Making Authority</div>
+                        <div class="metric-box">High-level advisory and recommendation authority. Cannot directly approve budgets—recommendations flow through government channels <span class="citation">[10]</span></div>
+                        <div class="metric-box">TEC submitted five reports to CM Revanth Reddy including on private school fees, food quality, and teaching methodologies <span class="citation">[4]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Vision & Priorities</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Publicly Stated Priorities</div>
+                        <div class="list-item">Fill <span class="statistic">80% vacant faculty</span> posts in state universities <span class="citation">[2]</span></div>
+                        <div class="list-item">Transform government education to match German/Finnish models (90% government school enrollment vs current 46%)</div>
+                        <div class="list-item">Cap private school fees at <span class="statistic">Rs 3.5 lakh/year</span> <span class="citation">[11][10]</span></div>
+                        <div class="list-item">Introduce pre-primary classes in government schools <span class="citation">[1]</span></div>
+                        <div class="list-item">Strengthen industry-academia collaboration while maintaining academic integrity</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Documented Concerns</div>
+                        <div class="metric-box">"Telangana is last in NAS survey"—learning crisis <span class="citation">[4]</span></div>
+                        <div class="metric-box">"80% faculty vacancies in universities"—PhD students deprived of guidance <span class="citation">[2]</span></div>
+                        <div class="metric-box">₹22 lakh school fees in Hyderabad—commercialization crisis <span class="citation">[4]</span></div>
+                        <div class="metric-box">"14% girls dropping out due to lack of toilets"—infrastructure gaps <span class="citation">[4]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Personal Stance on AI</div>
+                        <div class="list-item">Supports AI curriculum rollout in schools (2025-26 academic year)</div>
+                        <div class="list-item">Focuses on fundamental educational reform over technology-first approaches</div>
+                        <div class="list-item">AI should serve equity goals, not create new divides <span class="citation">[12]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Decision-Making Philosophy</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Core Framework</div>
+                        <div class="list-item">Evaluates proposals through three lenses: (1) equity impact on marginalized students, (2) evidence from proven models, and (3) systemic problem-solving over pilot experiments</div>
+                        <div class="list-item">TEC has conducted <span class="statistic">300+ stakeholder consultations</span> before making recommendations</div>
+                        <div class="list-item">Explicitly asked, "How does this help marginalized students?" during JNTUH consultation <span class="citation">[3]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">What Makes Him Say "Yes"</div>
+                        <div class="list-item">Infrastructure-first approach (Nadu-Nedu model: 52 aspects of school transformation) <span class="citation">[2]</span></div>
+                        <div class="list-item">Phased implementation with evidence at each phase <span class="citation">[2]</span></div>
+                        <div class="list-item">Affordability framing ("education is a right, not business") <span class="citation">[4]</span></div>
+                        <div class="list-item">Faculty development addressing the 80% vacancy crisis <span class="citation">[2]</span></div>
+                        <div class="list-item">Data-driven justification citing NAS surveys, NIRF rankings, international benchmarks <span class="citation">[2]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Anticipated Concerns</div>
+                        <div class="metric-box">"How is this different from AI City/TAIH initiatives already underway?" <span class="citation">[5][6]</span></div>
+                        <div class="metric-box">"Who will benefit—elite students or middle-class government institution students?" <span class="citation">[4]</span></div>
+                        <div class="metric-box">"What's the evidence this model works elsewhere?"</div>
+                        <div class="metric-box">"What's the implementation capacity—JNTU already has 80% faculty vacancies?" <span class="citation">[2]</span></div>
+                        <div class="metric-box">"How does this align with government priorities and budgets?" <span class="citation">[2]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Communication Preferences</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Style & Format</div>
+                        <div class="list-item">Formal yet accessible; evidence-based; direct and sometimes provocative</div>
+                        <div class="list-item">Passionate about social justice <span class="citation">[4][2]</span></div>
+                        <div class="list-item">Prefers data-rich presentations with comparative analysis</div>
+                        <div class="list-item">Values research evidence from successful models</div>
+                        <div class="list-item">Clear problem-solution framing</div>
+                        <div class="list-item">Stakeholder consultation documentation</div>
+                        <div class="list-item">International benchmarks (references Germany, Finland, Kerala, Delhi)</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Key Questions He Asks</div>
+                        <div class="list-item">"How does this help marginalized students?"</div>
+                        <div class="list-item">"What's the evidence this works elsewhere?"</div>
+                        <div class="list-item">"What's the implementation cost and timeline?"</div>
+                        <div class="list-item">"Who will execute?"</div>
+                        <div class="list-item">"What's the sustainability model?"</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Success Metrics & Values</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Key Performance Indicators</div>
+                        <div class="list-item">Placement rates (<span class="statistic">70%+</span>)</div>
+                        <div class="list-item">Research output (<span class="statistic">50+ patents/year</span>)</div>
+                        <div class="list-item">Public school enrollment percentages</div>
+                        <div class="list-item">Teacher-student ratios</div>
+                        <div class="list-item">Number of schools upgraded</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Philosophy</div>
+                        <div class="list-item">Emphasizes measurable outcomes over vanity metrics</div>
+                        <div class="list-item">Focus on basic outcomes (literacy, school attendance, employability)</div>
+                        <div class="list-item">Centers on equity, access and integrity</div>
+                        <div class="list-item">Advocates pro-public ethos and inclusive governance</div>
+                        <div class="list-item">Values innovation in education for social development</div>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>References</h3>
+                    <div class="reference-item">[1] TEC Official Site - Murali's role and priorities</div>
+                    <div class="reference-item">[2] The Hindu - Education Sector Neglected in TS (Budget Critiques)</div>
+                    <div class="reference-item">[3] Strategic Intelligence Dossier - Murali Profile</div>
+                    <div class="reference-item">[4] NIRF Rankings 2025 & Education Commission Reports</div>
+                    <div class="reference-item">[5] AI City Hyderabad Project Documentation</div>
+                    <div class="reference-item">[6] Telangana AI Strategy Implementation Roadmap</div>
+                    <div class="reference-item">[7] TEC Appointment Order - September 2024</div>
+                    <div class="reference-item">[8] TEC Official Mandate and Responsibilities</div>
+                    <div class="reference-item">[9] Education Commission Consultation Process</div>
+                    <div class="reference-item">[10] TEC Reports to Chief Minister</div>
+                    <div class="reference-item">[11] Private School Fee Regulation Proposal</div>
+                    <div class="reference-item">[12] AI Curriculum in Schools Initiative</div>
+                </div>
+            </div>
+
+            <!-- CLAUDE TAB -->
+            <div id="claude" class="tab-content">
+                <div class="section">
+                    <div class="executive-summary">
+                        <strong>Strategic Intelligence Dossier: AI Center of Excellence at JNTU Hyderabad</strong><br><br>
+                        TIMING IS PERFECT: Minister Sridhar Babu announced TODAY (Dec 1, 2025) that the AI University will be operational in 2 months. Telangana has just established an AI Centre of Excellence with Deakin University (September 2025). PERSONAL CONNECTION: Minister Sridhar Babu was personally instrumental in establishing JNTU Manthani in his constituency—education institutions are his legacy. ALIGNED PRIORITIES: Both Akunuri Murali and Sridhar Babu prioritize education investment. POLICY MOMENTUM: Telangana's AI Strategy specifically calls for AI Centers of Excellence, Research & Collaboration Networks, and university-corporate partnerships <span class="citation">[1]</span>.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Part I: Mr. Akunuri Murali, IAS (Retd.) - 70% Focus</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Core Values</div>
+                        <div class="metric-box"><span class="highlight-text">Education First</span>: Publicly criticized allocation of ₹80,000+ crores to Kaleshwaram project, arguing funds should have gone to government schools</div>
+                        <div class="metric-box"><span class="highlight-text">Social Justice</span>: Strong advocate for marginalized communities; took VRS citing caste discrimination</div>
+                        <div class="metric-box"><span class="highlight-text">Public Service</span>: Chose government hospital for daughter's delivery to demonstrate faith in public healthcare</div>
+                        <div class="metric-box"><span class="highlight-text">Innovation & Technology</span>: Embraces digital transformation and technology integration in education</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Current Focus Areas (as Education Commission Chairman)</div>
+                        <div class="list-item"><span class="highlight-text">Curriculum Reform</span> - Established 35 specialized committees to update outdated curriculum, focus on employability and industry-relevant skills, integration of technology in classrooms</div>
+                        <div class="list-item"><span class="highlight-text">Infrastructure Development</span> - Proposed Telangana Public Schools (1,500-1,800 student capacity), Telangana Foundation Schools for early education, Smart classrooms for all schools, including rural areas</div>
+                        <div class="list-item"><span class="highlight-text">Digital Integration</span> - AI-driven personalized learning models, Hybrid learning environments, Technology as enabler for equity</div>
+                        <div class="list-item"><span class="highlight-text">Industry-Academia Collaboration</span> - Emphasized need for stronger ties between universities and industry, Focus on bridging academia-industry skills gap, Recent visit to JNTUH (September 2025) to gather insights</div>
+                        <div class="list-item"><span class="highlight-text">Mental Health & Student Wellbeing</span> - Addressing alarming suicide rates in private coaching centers, Better mental health support for students, Regulation of exorbitant fees</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Relationship with JNTUH</div>
+                        <div class="list-item">Visited JNTUH campus in September 2025 with Education Commission team</div>
+                        <div class="list-item">Held consultations with Vice-Chancellor, Rector, principals, and faculty</div>
+                        <div class="list-item">Noted significant campus changes since his time as UCESTH student</div>
+                        <div class="list-item">Conducted ~<span class="statistic">300 consultations</span> across institutions <span class="citation">[1]</span></div>
+                        <div class="list-item">Emphasized importance of policies supporting quality education and research</div>
+                        <div class="list-item">Advocated strongly for industry-academia partnerships</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Communication Style & Decision-Making</div>
+                        <div class="list-item"><span class="highlight-text">Direct and outspoken</span> - known for saying difficult truths</div>
+                        <div class="list-item"><span class="highlight-text">Data-driven and evidence-based</span> approach</div>
+                        <div class="list-item"><span class="highlight-text">People-centric governance</span></div>
+                        <div class="list-item"><span class="highlight-text">Stakeholder consultation-oriented</span> (300+ consultations)</div>
+                        <div class="list-item"><span class="highlight-text">Implementation-focused</span>, not just advisory</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Evaluation Criteria</div>
+                        <div class="list-item">Social impact and equity</div>
+                        <div class="list-item">Practical implementation feasibility</div>
+                        <div class="list-item">Evidence-based outcomes</div>
+                        <div class="list-item">Stakeholder buy-in (faculty, students, industry)</div>
+                        <div class="list-item">Alignment with student employability</div>
+                        <div class="list-item">Resource efficiency</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Pain Points</div>
+                        <div class="list-item">Inadequate infrastructure in technical education</div>
+                        <div class="list-item">Poor industry-academia linkages</div>
+                        <div class="list-item">Outdated curriculum</div>
+                        <div class="list-item">Low employability rates</div>
+                        <div class="list-item">Lack of meaningful work/resources in government institutions</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Strategic Opportunities - What Will Make Him Say YES</div>
+                        <div class="metric-box"><span class="statistic">1. Addresses His Core Criticism</span>: An AI CoE that demonstrates education is the top priority for Telangana, directly answering his Kaleshwaram critique</div>
+                        <div class="metric-box"><span class="statistic">2. Implements His Vision</span>: Industry-academia collaboration model he specifically called for during JNTUH visit</div>
+                        <div class="metric-box"><span class="statistic">3. Equity & Access</span>: Ensures AI education reaches beyond elite IITs to state universities, democratizing access</div>
+                        <div class="metric-box"><span class="statistic">4. Employability Focus</span>: Directly addresses the 42.6% employability crisis he cited</div>
+                        <div class="metric-box"><span class="statistic">5. Implementation Ready</span>: Concrete, actionable plan with clear timelines and outcomes</div>
+                        <div class="metric-box"><span class="statistic">6. Government Priority</span>: Aligned with state government's AI strategy he's part of implementing</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Part II: Hon'ble Minister D. Sridhar Babu - 20% Focus</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Political & Professional Background</div>
+                        <div class="metric-box"><span class="highlight-text">Current Position</span>: Minister for IT, Electronics & Communications, Industries & Commerce, and Legislative Affairs</div>
+                        <div class="metric-box"><span class="highlight-text">Personal Details</span>: Born May 30, 1969. BA (Nizam College), MA Political Science (University of Hyderabad), LLB (Delhi University)</div>
+                        <div class="metric-box"><span class="highlight-text">Constituency</span>: Manthani (5-term MLA - 1999, 2004, 2009, 2018, 2023) <span class="citation">[1]</span></div>
+                        <div class="metric-box"><span class="highlight-text">Family Background</span>: Father: Late D. Sripada Rao (Former AP Assembly Speaker, assassinated by Naxalites 1999). Spouse: Shailaja Ramaiyer (IAS officer, Telangana Cadre)</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Career Highlights</div>
+                        <div class="list-item">Minister for Higher Education & NRI Affairs (2009-2010)</div>
+                        <div class="list-item">Minister for Civil Supplies & Legislative Affairs (2010-2014)</div>
+                        <div class="list-item">Introduced AP Reorganisation Bill creating Telangana state</div>
+                        <div class="list-item">AICC Secretary for Karnataka (2022-2024)</div>
+                        <div class="list-item">Sworn in as Minister: December 7, 2023</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Strategic Vision for Telangana</div>
+                        <div class="metric-box"><span class="highlight-text">Top Priority</span>: Position Hyderabad as the "AI Capital of the World"</div>
+                        <div class="metric-box"><span class="statistic">1. AI University (BREAKING NEWS - Dec 1, 2025)</span>: Will be operational in 2 months (January-February 2026). Technical collaboration with world's top universities. Focus on reskilling and upskilling software engineers and students. Advanced training in emerging technologies</div>
+                        <div class="metric-box"><span class="statistic">2. AI Centre of Excellence with Deakin University (September 2025)</span>: Partnership with Australia's Deakin University. Focus on AI innovation, skill development, entrepreneurship. Collaborative research in healthcare, agriculture, governance. Market-oriented AI courses with Young India Skill University</div>
+                        <div class="metric-box"><span class="statistic">3. Telangana AI Strategy (September 2024)</span> - Six Critical Pillars: AI Advisory Council, AI integration in governance, Local data and models, AI City in Hyderabad, Innovation enablement, AI in schools curriculum (2025-26 launch)</div>
+                        <div class="metric-box"><span class="statistic">4. AI Innovation Hub</span>: Consolidates all AI initiatives under single umbrella. Plans for dedicated AI University. Support from Meta, Microsoft, AWS, Yotta. Target: 50 global AI startups, 1 million trained professionals</div>
+                        <div class="metric-box"><span class="statistic">5. Quantum Computing Centre of Excellence</span>: Announced November 2024. Attracting Silicon Valley companies. Focus on cutting-edge technologies</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Personal Connection to Higher Education</div>
+                        <div class="metric-box">CRITICAL INSIGHT: Sridhar Babu has deep personal investment in educational institutions:</div>
+                        <div class="list-item">Instrumental in establishing JNTU Manthani in his constituency</div>
+                        <div class="list-item">Also established degree college in Manthani region</div>
+                        <div class="list-item">States: "led to job creation and easy access to quality higher education to the people of erstwhile Karimnagar district"</div>
+                        <div class="list-item">This is his legacy project - education institutions in his constituency</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Recent Engagement (May 2025)</div>
+                        <div class="list-item">Inaugurated TCS iON Placement Success Programme with JNTU Manthani</div>
+                        <div class="list-item">Personally signed MoU with JNTU Hyderabad VC T. Kishen Kumar Reddy</div>
+                        <div class="list-item">Cited statistic: Employability dropped from 44.3% (2023) to 42.6% (2024)</div>
+                        <div class="list-item">Quote: "In Manthani, we are taking action to change this"</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Vision & Priorities</div>
+                        <div class="list-item"><span class="highlight-text">Skill Development</span>: Bridge gap between academia and industry. 80% employment rate for Skill University graduates. Focus on industry-ready workforce</div>
+                        <div class="list-item"><span class="highlight-text">Digital Telangana</span>: Leverage IT for effective governance. Sustainable economic development. Inclusive social development</div>
+                        <div class="list-item"><span class="highlight-text">Global Hub Positioning</span>: Hyderabad as unique combination of Silicon Valley (tech leadership), Shenzhen (production), Singapore (governance). Highest number of Global Capability Centers (GCCs) in India</div>
+                        <div class="list-item"><span class="highlight-text">Industry Collaboration</span>: Close partnerships with Microsoft, Google, Amazon. Startup ecosystem support. Innovation-friendly environment</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Strategic Alignment Opportunities</div>
+                        <div class="metric-box"><span class="statistic">1. Complements His AI University</span>: JNTU AI CoE feeds into and supports the AI University launching in 2 months</div>
+                        <div class="metric-box"><span class="statistic">2. Builds on Manthani Success</span>: Replicates his successful JNTU Manthani model at flagship JNTU Hyderabad</div>
+                        <div class="metric-box"><span class="statistic">3. Employability Solution</span>: Directly addresses 42.6% crisis he cited at Manthani event</div>
+                        <div class="metric-box"><span class="statistic">4. Ecosystem Completion</span>: Missing piece in his comprehensive AI strategy - a research-intensive university CoE</div>
+                        <div class="metric-box"><span class="statistic">5. Global Partnerships</span>: Natural fit with Deakin, other international collaborations he's establishing</div>
+                        <div class="metric-box"><span class="statistic">6. Legacy Enhancement</span>: Another educational institution under his leadership, this time at state's premier technical university</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Part III: Broader Strategic Context - 10% Focus</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Telangana AI Policy Framework</div>
+                        <div class="metric-box">AI-Powered Telangana Strategy Document (Released September 5, 2024) - Six Critical Pillars:</div>
+                        <div class="list-item"><span class="highlight-text">1. AI Advisory Council</span>: Functions as "NITI Aayog for AI in Telangana". Sets direction for R&D, policy, investment, talent</div>
+                        <div class="list-item"><span class="highlight-text">2. AI Integration in Governance</span>: 35 government departments appointing AI nodal officers. AI solutions in healthcare, education, agriculture</div>
+                        <div class="list-item"><span class="highlight-text">3. Localized Data & Models</span>: Telugu language models. State-specific datasets. 50 data innovation centers planned</div>
+                        <div class="list-item"><span class="highlight-text">4. AI City</span>: State-of-the-art hub for MNCs, academic institutions, startups. Innovation collaboration center</div>
+                        <div class="list-item"><span class="highlight-text">5. Innovation Enablement</span>: Support for startups through Centers of Excellence. T-AIM with NASSCOM</div>
+                        <div class="list-item"><span class="highlight-text">6. AI in Schools</span>: Curriculum for ages 15-18. Launch 2025-26 academic year. Target: 5,000 institutions by 2027</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Funding & Targets</div>
+                        <div class="metric-box">Training <span class="statistic">5 lakh people</span> by 2027</div>
+                        <div class="metric-box">Creating millions of jobs</div>
+                        <div class="metric-box">$<span class="statistic">5 billion AI economy</span> target</div>
+                        <div class="metric-box">₹<span class="statistic">500 crore allocated</span> in Union Budget 2025-26 for AI CoE in Education</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">JNTU Hyderabad Current Status</div>
+                        <div class="metric-box"><span class="highlight-text">Rankings (NIRF 2025)</span>: Engineering: 94th, University: 81st (Rank band 101-150). Note: Rankings have declined from 62nd (2021)</div>
+                        <div class="metric-box"><span class="highlight-text">Leadership</span>: Vice-Chancellor: Prof. T. Kishen Kumar Reddy (Appointed Feb 2025, 3-year term)</div>
+                        <div class="metric-box"><span class="highlight-text">AI/Tech Programs</span>: M.Tech in Artificial Intelligence, M.Tech in Robotics and AI, B.Tech in CSE (AI & ML)</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Strategic Recommendations</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Key Messaging</div>
+                        <div class="metric-box"><span class="highlight-text">To Akunuri Murali</span>: "Education First" - Demonstrates state's commitment to education investment. Implements his vision for industry-academia collaboration. Addresses employability crisis directly. Democratizes AI access beyond IITs</div>
+                        <div class="metric-box"><span class="highlight-text">To Minister Sridhar Babu</span>: Natural extension of his JNTU Manthani success. Feeds talent pipeline into his AI University. Completes his AI ecosystem. Another education legacy</div>
+                        <div class="metric-box"><span class="highlight-text">To VC Kishen Kumar Reddy</span>: Aligns with his quantum computing and AI focus. Attracts faculty and research funding. Improves rankings and reputation</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Implementation Timeline</div>
+                        <div class="list-item">Phase 1 (Months 1-6): Foundation - Secure approvals, establish governance, identify faculty champions, secure industry partnerships</div>
+                        <div class="list-item">Phase 2 (Months 7-12): Launch - Recruit faculty, launch courses, establish advisory board, begin research collaborations</div>
+                        <div class="list-item">Phase 3 (Year 2-3): Scale - Expand to affiliated colleges, increase partnerships, launch startup incubation</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Estimated Budget: ₹25-50 crores over 3 years</div>
+                        <div class="metric-box">Infrastructure: 30%</div>
+                        <div class="metric-box">Faculty & staff: 40%</div>
+                        <div class="metric-box">Equipment & software: 15%</div>
+                        <div class="metric-box">Operations: 10%</div>
+                        <div class="metric-box">Research & innovation: 5%</div>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>References</h3>
+                    <div class="reference-item">[1] Strategic Intelligence Dossier - December 1, 2025 - AI Center of Excellence at JNTU Hyderabad</div>
+                    <div class="reference-item">[2] Minister D. Sridhar Babu - AI University Announcement - December 1, 2025</div>
+                    <div class="reference-item">[3] Deakin University AI Partnership - September 2025</div>
+                    <div class="reference-item">[4] Telangana Education Commission Official Reports</div>
+                    <div class="reference-item">[5] AI City Hyderabad Initiative Documentation</div>
+                    <div class="reference-item">[6] Telangana AI Innovation Hub (TAIH) Establishment</div>
+                    <div class="reference-item">[7] JNTU Hyderabad Leadership and Current Initiatives</div>
+                    <div class="reference-item">[8] Union Budget 2025-26 AI Education Allocation</div>
+                    <div class="reference-item">[9] National AI Strategy and Guidelines (NITI Aayog)</div>
+                    <div class="reference-item">[10] TCS iON Placement Success Programme</div>
+                </div>
+            </div>
+
+            <!-- GROK TAB -->
+            <div id="grok" class="tab-content">
+                <div class="section">
+                    <div class="executive-summary">
+                        <strong>Key Insights for JNTU AI Center of Excellence Proposal</strong><br><br>
+                        Mr. Akunuri Murali emphasizes equitable access to quality technical education, faculty development, and industry alignment. His career highlights include rural poverty alleviation and education reforms. Minister D. Sridhar Babu drives Telangana's "AI-Powered State" strategy, targeting top-20 global AI hub status by 2035. Key initiatives include AI City (200 acres, ₹2,324 crore with Tata) and partnerships with Google and Deakin University <span class="citation">[1]</span>.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Murali's Decision-Making Framework</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Core Approach</div>
+                        <div class="list-item">Pragmatic, data-driven style favors evidence-based proposals (e.g., pilot projects before scaling)</div>
+                        <div class="list-item">Successful pitches emphasize social impact (e.g., rural AI skills) over hype</div>
+                        <div class="list-item">Draws from his Nadu-Nedu experience in Andhra Pradesh</div>
+                        <div class="list-item">Reports to the CMO; align with his equity focus to preempt objections on elitism</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Top 10 Strategic Insights</h2>
+                    
+                    <div class="subsection">
+                        <div class="metric-box"><span class="statistic">1. Murali's Equity Lens</span>: Proposals ignoring rural inclusion (e.g., AI skills for 40% non-urban students) risk rejection; leverage his Nadu-Nedu success for scalable models</div>
+                        <div class="metric-box"><span class="statistic">2. Babu's Innovation Push</span>: Align with 52 AI use cases (e.g., agriculture/healthcare); cite his T-Hub partnerships for co-funding</div>
+                        <div class="metric-box"><span class="statistic">3. JNTU's Leverage Points</span>: NIRF #94 ranking and 1,200+ AI faculty provide a strong base; highlight alumni network (e.g., 1,500+ at 2025 meet) for endorsements <span class="citation">[1]</span></div>
+                        <div class="metric-box"><span class="statistic">4. Funding Mosaic</span>: Blend state (₹500 crore AI education fund), central (IndiaAI Mission ₹10,000 crore), and CSR (TCS ₹800 crore education spend) to minimize fiscal risks</div>
+                        <div class="metric-box"><span class="statistic">5. Talent Pipeline</span>: Address 53% AI gap via pilots training 5,000 students/year, partnering with NASSCOM/HYSEA</div>
+                        <div class="metric-box"><span class="statistic">6. Governance Safeguards</span>: Murali's data-driven ethos requires ethical AI frameworks; Babu favors agile PPPs—propose hybrid board with industry reps</div>
+                        <div class="metric-box"><span class="statistic">7. Regional Balance</span>: Babu critiques Hyderabad dominance; extend CoE outreach to Warangal/Nizamabad campuses</div>
+                        <div class="metric-box"><span class="statistic">8. Metrics for Buy-In</span>: Track KPIs like 20% placement uplift (vs. JNTU's 70% baseline) and 50 patents in 3 years</div>
+                        <div class="metric-box"><span class="statistic">9. Risk Preemption</span>: Counter privatization fears with 60% public funding; simulate ROI via Babu-backed T-AIM pilots</div>
+                        <div class="metric-box"><span class="statistic">10. Timing Edge</span>: Submit post-Babu's 2026 AI Summit for momentum; Murali's 2026 Commission report deadline aligns <span class="citation">[1]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Red Flags to Avoid</h2>
+                    <div class="list-item">Overemphasis on elite tech (Murali's equity red line)</div>
+                    <div class="list-item">Unproven scalability (Babu's pilot preference)</div>
+                    <div class="list-item">Ignoring NIRF gaps (JNTU's 94th rank vs. IIT-H 8th)</div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Murali's Career Trajectory</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Timeline</div>
+                        <div class="metric-box"><span class="highlight-text">1981-2006</span>: Engineering roles (pre-IAS) - Infrastructure projects in rural AP - Built execution expertise</div>
+                        <div class="metric-box"><span class="highlight-text">2006-2010</span>: Sub-Collector, Karimnagar - Poverty alleviation via SERP - Transformed 1,000+ villages</div>
+                        <div class="metric-box"><span class="highlight-text">2010-14</span>: Rural Development Commissioner - Scaled self-help groups to <span class="statistic">50 lakh women</span> - National model for microfinance</div>
+                        <div class="metric-box"><span class="highlight-text">2014-18</span>: Various (post-bifurcation) - Education reforms in undivided AP - Nadu-Nedu blueprint</div>
+                        <div class="metric-box"><span class="highlight-text">2018-19</span>: Archives DG, Telangana - Digitized <span class="statistic">10 lakh records</span> - Resigned over "no-work" posting</div>
+                        <div class="metric-box"><span class="highlight-text">2019-22</span>: AP Education Advisor - English-medium rollout in <span class="statistic">45,000 schools</span> - 76% literacy gain</div>
+                        <div class="metric-box"><span class="highlight-text">2024-Present</span>: Education Commission Chair - Drafted Fee Regulatory Bill 2025 - Pushes 20% education budget allocation</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Babu's Strategic Fit</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">Digital Telangana Roadmap</div>
+                        <div class="list-item">₹15 billion infrastructure investment supports AI CoEs via T-Hub/TASK partnerships</div>
+                        <div class="list-item">Balances Hyderabad's dominance with regional growth</div>
+                        <div class="list-item">Position JNTU as statewide hub, citing his 2025 budget allocation (₹23,108 crore for education)</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Feasibility & Risks</h2>
+                    <div class="subsection">
+                        <div class="subsection-title">AI Policy Comparison</div>
+                        <div class="list-item">Telangana's AI policy (2024) compares favorably to Maharashtra/Tamil Nadu in governance but trails in R&D funding</div>
+                        <div class="list-item">JNTU's 1,200+ AI faculty/students offer leverage, but gaps in patents require industry tie-ups</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Risk Mitigation</div>
+                        <div class="list-item">Mitigate risks with diversified funding: 50% state, 30% CSR, 20% central</div>
+                        <div class="list-item">Address 51% AI talent demand-supply mismatch through phased talent development</div>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>References</h3>
+                    <div class="reference-item">[1] Grok Strategic Analysis - JNTU AI CoE Proposal - December 2025</div>
+                    <div class="reference-item">[2] Murali's Career Trajectory and Achievements</div>
+                    <div class="reference-item">[3] JNTU Capabilities and Leverage Points Assessment</div>
+                    <div class="reference-item">[4] Telangana AI Ecosystem Analysis</div>
+                    <div class="reference-item">[5] Minister Sridhar Babu - AI City and Innovation Hub</div>
+                    <div class="reference-item">[6] Deakin University AI Partnership Agreement</div>
+                    <div class="reference-item">[7] IndiaAI Mission and Central Funding Opportunities</div>
+                    <div class="reference-item">[8] T-Hub and NASSCOM Partnerships</div>
+                    <div class="reference-item">[9] CSR Funding from Technology Companies</div>
+                    <div class="reference-item">[10] NIRF Rankings and Competitive Analysis</div>
+                </div>
+            </div>
+
+            <!-- GPT-4 TAB -->
+            <div id="gpt" class="tab-content">
+                <div class="section">
+                    <div class="executive-summary">
+                        <strong>Strategic Intelligence Report: Multi-Stakeholder Analysis</strong><br><br>
+                        Mr. Akunuri Murali is a veteran Indian Administrative Service officer (2006 batch, Telangana cadre) with a 38-year career spanning state and international assignments. His defining achievement was transforming 31,000+ government schools through the Nadu-Nedu program. He resigned from IAS citing discrimination against SC officers, fundamentally shaping his equity-first worldview. Hon'ble Minister D. Sridhar Babu drives Telangana's ambitious AI mission, making it the AI Capital of the World with strategic initiatives worth billions of rupees <span class="citation">[1]</span>.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Mr. Akunuri Murali - Professional Profile</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Professional Background</div>
+                        <div class="metric-box">M.Tech from NIT Warangal with advanced degrees in technology and social sciences</div>
+                        <div class="metric-box">District Collector & Magistrate (Jayashankar Bhupalpally, Telangana)</div>
+                        <div class="metric-box">Director-General of Telangana State Archives</div>
+                        <div class="metric-box">Managing Director and Vice-Chairman, Telangana State Seeds Development Corporation</div>
+                        <div class="metric-box">Chief Executive Officer of the Society for Elimination of Rural Poverty (SERP, Andhra Pradesh)</div>
+                        <div class="metric-box">UNDP National Programme Manager for the World Bank's South Asia Poverty Project</div>
+                        <div class="metric-box">State Project Director (AP Rural Poverty/Rural Infrastructure Projects)</div>
+                        <div class="metric-box">Director (MGNREGS) in Andhra Pradesh</div>
+                        <div class="metric-box">Advisor (Infrastructure) to School Education Department, AP (2019) - launched large-scale Nadu-Nedu program covering ~15,000 schools <span class="citation">[2]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Current Role & Responsibilities</div>
+                        <div class="metric-box">Chairperson, Telangana Education Commission (TEC) - appointed September 2024 for two years</div>
+                        <div class="metric-box">Chief architect of new Telangana Education Policy</div>
+                        <div class="metric-box">Convenor of Education Department's Focus Group on "Infrastructure and Joyful Learning Environment"</div>
+                        <div class="metric-box">Works closely with Education Minister and JNTU leadership</div>
+                        <div class="metric-box">Authority to propose new programs and budgets in consultation with government</div>
+                        <div class="metric-box">Organized ~<span class="statistic">300 stakeholder consultations</span> with university officials, faculty, students, community groups <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Beyond State Duties</div>
+                        <div class="list-item">Convenor of Telangana Vidya Parirakshana Forum (social forum for public education)</div>
+                        <div class="list-item">Heads Social Democratic Forum (education, health, social justice focus)</div>
+                        <div class="list-item">Network includes education activists and diaspora/NRI professionals</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Vision & Strategic Interests</div>
+                        <div class="list-item">Vocal critic of privatization: "Education in Telangana has been transformed into a business venture"</div>
+                        <div class="list-item">Urges massive investment in state schools</div>
+                        <div class="list-item">Emphasizes holistic school infrastructure with full amenities and transport to rural mandals</div>
+                        <div class="list-item">Highlights governance issues: "80% of [university faculty] posts are vacant" in state universities <span class="citation">[1]</span></div>
+                        <div class="list-item">Advocates leveraging digital tools and AI in education</div>
+                        <div class="list-item">Underscored AI-driven personalization potential and industry-academia collaboration</div>
+                        <div class="list-item">Points to Hyderabad's tech industry as educational resource</div>
+                        <div class="list-item">Calls for AI labs in education and AI/quantum centers of excellence</div>
+                        <div class="list-item">Supports aligning education system with skills needed in emerging tech fields (cybersecurity, quantum)</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Decision-Making & Leadership Style</div>
+                        <div class="list-item">Straightforward, consultative style</div>
+                        <div class="list-item">Engages stakeholders widely (school committees to global diaspora forums)</div>
+                        <div class="list-item">Values data-driven planning (emphasizing enrollment statistics, faculty vacancies)</div>
+                        <div class="list-item">Does not shy from challenging status quo</div>
+                        <div class="list-item">Publicly questioned major irrigation project's priority over education funding</div>
+                        <div class="list-item">Openly criticizes government policy when needed</div>
+                        <div class="list-item">Favors transformative, outcome-oriented projects (Nadu-Nedu school upgrade)</div>
+                        <div class="list-item">Creative approaches (like 'building-as-learning-aid' concepts)</div>
+                        <div class="list-item">Demonstrates personal integrity (public hospital for family care)</div>
+                        <div class="list-item">High risk tolerance for principles</div>
+                        <div class="list-item">Pragmatically aware of bureaucratic constraints and system limits <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Relationship with JNTU</div>
+                        <div class="list-item">Alumnus of JNTU-Hyderabad (University College of Engg., Osmania University/JNTUH)</div>
+                        <div class="list-item">Personally led TEC consultations at JNTU Hyderabad</div>
+                        <div class="list-item">September 2025 major stakeholder meeting at JNTUH with faculty, students, VC Dr. Kishen Kumar Reddy</div>
+                        <div class="list-item">Praised JNTUH's transformation</div>
+                        <div class="list-item">Urged enhanced industry partnerships, research, and creation of "AI, quantum, and cybersecurity" centers <span class="citation">[1]</span></div>
+                        <div class="list-item">Supported issues raised by JNTU constituents (campus land allotment, fee reimbursement delays)</div>
+                        <div class="list-item">Sees JNTU as key partner in education vision, leveraging alumni network and research capacity</div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Communication Style & Preferences</div>
+                        <div class="list-item">Prefers formal consultations and policy forums</div>
+                        <div class="list-item">Engages media and virtual platforms</div>
+                        <div class="list-item">Addressed international webinars (e.g., US-based NRI forum)</div>
+                        <div class="list-item">Comfortable with digital forums</div>
+                        <div class="list-item">Leans on evidence and statistics (enrollment percentages, staffing vacancies)</div>
+                        <div class="list-item">Insists on data-backed proposals</div>
+                        <div class="list-item">Responds well to extensive consultations</div>
+                        <div class="list-item">Works at bureaucracy's pace but presses for timely action <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Key Challenges & Expectations</div>
+                        <div class="list-item">Acutely aware of systemic weaknesses: chronic underfunding, teacher vacancies, unregulated privatization</div>
+                        <div class="list-item">Criticized fee gouging by private schools</div>
+                        <div class="list-item">Sees improving government schools as essential</div>
+                        <div class="list-item">TEC acknowledges gaps in distance and online learning</div>
+                        <div class="list-item">Recognizes need for curriculum revamp</div>
+                        <div class="list-item">Under pressure to deliver credible education reform roadmap</div>
+                        <div class="list-item">Notes structural hurdles (multiple focus groups in parallel) that could delay policy coherence</div>
+                        <div class="list-item">Expects support and freedom from political interference</div>
+                        <div class="list-item">Main pain points: bureaucratic inertia, resource shortages, privatization trends</div>
+                        <div class="list-item">Expects JNTU and institutions to be active partners in fixing these issues <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Networks & Influencers</div>
+                        <div class="list-item">Connected to Congress leadership (adviser to Rahul Gandhi's circle, associate of SC-Cell chief K. Raju)</div>
+                        <div class="list-item">TEC colleagues: Prof. P.L. Vishweshwar Rao (former JNTU-H VC), Dr. Charakonda Venkatesh (former SCERT director)</div>
+                        <div class="list-item">Ties to civil society activists (Nirmala Tammineni - Vidya Parirakshana Forum, senior teachers' union members)</div>
+                        <div class="list-item">Industry coordination with NASSCOM, UNESCO</div>
+                        <div class="list-item">International contacts from past UN and World Bank roles</div>
+                        <div class="list-item">Actively engages diaspora professionals</div>
+                        <div class="list-item">Uses social media (Twitter/X) for outreach</div>
+                        <div class="list-item">Network spans government (state & central), academia, civil society, industry <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Success Metrics & Values</div>
+                        <div class="list-item">Emphasizes measurable outcomes - specific KPIs like public school enrollment (only 46% vs 90% in top systems)</div>
+                        <div class="list-item">University faculty fill-rates (80% vacancies critical concern)</div>
+                        <div class="list-item">Values metrics: number of schools upgraded, teacher-student ratios, research outputs, placement rates</div>
+                        <div class="list-item">Media presence and rankings less important than on-the-ground impact</div>
+                        <div class="list-item">Speeches focus on basic outcomes (literacy, attendance, employability)</div>
+                        <div class="list-item">Administrative philosophy centers on equity, access, integrity</div>
+                        <div class="list-item">Repeatedly stressed innovation in education and inclusive governance</div>
+                        <div class="list-item">Demonstrates pro-public ethos (uses government hospital) <span class="citation">[1]</span></div>
+                        <div class="list-item">Emphasizes accountability (teacher responsibility)</div>
+                        <div class="list-item">Combines social justice and innovation: rural women's empowerment + AI labs in rural schools</div>
+                        <div class="list-item">Philosophy: "Development must include everyone"</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Hon'ble Minister D. Sridhar Babu - Profile</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Portfolio & Vision</div>
+                        <div class="metric-box">Born 1969 - Minister for Information Technology, Electronics & Communications, Industries & Commerce, Legislative Affairs</div>
+                        <div class="metric-box">Senior Congress leader and five-term MLA (Manthani)</div>
+                        <div class="metric-box">Prioritizes education, skilling, and tech ecosystem growth in tandem</div>
+                        <div class="metric-box">November 2025 JNTU-Hyderabad alumni meet: "Education and healthcare" are top state priorities</div>
+                        <div class="metric-box">Announced launch of "Telangana AI Innovation Hub" with international partners</div>
+                        <div class="metric-box">Urged creation of AI/quantum CoEs at JNTU</div>
+                        <div class="metric-box">Strategic agenda: Make Telangana digital and innovation leader while strengthening human capital <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Political Background & Style</div>
+                        <div class="list-item">From political family (son of former AP Assembly Speaker D. Sripada Rao)</div>
+                        <div class="list-item">Entered politics after father's assassination (1998)</div>
+                        <div class="list-item">Degrees: DU LLB, Hyderabad Univ. MA in Political Science</div>
+                        <div class="list-item">Practicing lawyer before becoming MLA (1999)</div>
+                        <div class="list-item">25+ years built grassroots leader reputation in Karimnagar district</div>
+                        <div class="list-item">Served in AP cabinets (Higher Education Minister 2009-10, Civil Supplies 2010-14)</div>
+                        <div class="list-item">Seen as pragmatic, development-oriented with business-friendly bent</div>
+                        <div class="list-item">Emphasizes engineering Telangana's economic growth through smart policies</div>
+                        <div class="list-item">Iterative leadership style - frequent industry forum visits, university events</div>
+                        <div class="list-item">Hands-on, networked approach <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Key Focus Areas & Initiatives</div>
+                        <div class="metric-box"><span class="highlight-text">Digital Governance</span>: Telangana as "national model for people-centric digital governance". GenAI-driven "MeeSeva" citizen service system</div>
+                        <div class="metric-box"><span class="highlight-text">AI and Innovation</span>: Championing Telangana's AI mission. AI Innovation Hub. Global firm partnerships. AI in curriculum (2025-26 rollout)</div>
+                        <div class="metric-box"><span class="highlight-text">Industrial Growth</span>: "Hyderabad 2047" plan - massive investment in semiconductors, EVs, biotech, defense. ADEETIE energy-efficiency roadmap for MSMEs. Aerospace hub (Tata-Safran engine plant, JSW UAV facility)</div>
+                        <div class="metric-box"><span class="highlight-text">Education & Skilling</span>: Aligns tech goals with education. Speaks about skilling/reskilling. "Education system overhaul a priority". University-industry collaboration push. Students should be "job creators" <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">JNTU & Higher Education Engagement</div>
+                        <div class="list-item">Close engagement with JNTU</div>
+                        <div class="list-item">Addresses JNTUH events and draws on alumni network for state goals</div>
+                        <div class="list-item">2025 JNTUH Global Alumni Meet: urged graduates to pioneer frontier technologies</div>
+                        <div class="list-item">Backed creation of AI/Quantum CoEs at JNTUH</div>
+                        <div class="list-item">Support evident in policy: AI Innovation Hub will likely involve JNTUH research</div>
+                        <div class="list-item">Highlights Telangana's tech universities in public talks</div>
+                        <div class="list-item">Wife is IAS officer (Telangana cadre)</div>
+                        <div class="list-item">No formal higher-ed degree ties to JNTU</div>
+                        <div class="list-item">Repeated JNTUH event attendance and focus on aligning academic outputs with industry needs</div>
+                        <div class="list-item">Encourages startups, linked training</div>
+                        <div class="list-item">Views JNTU and other universities as strategic partners in Telangana's knowledge economy <span class="citation">[1]</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Strategic Landscape</h2>
+                    
+                    <div class="subsection">
+                        <div class="subsection-title">Telangana's AI & Tech Policy</div>
+                        <div class="list-item">August 2023: State signed MoU with UNESCO on "Ethics of AI"</div>
+                        <div class="list-item">September 2024: Unveiled comprehensive "AI-Powered Telangana" roadmap</div>
+                        <div class="list-item">Creates AI Advisory Council</div>
+                        <div class="list-item">Embeds AI across government (health, education, agriculture)</div>
+                        <div class="list-item">Emphasizes local-language AI models (Telugu LLMs)</div>
+                        <div class="list-item">Open data (data exchange platform)</div>
+                        <div class="list-item">Infrastructure building (compute access for startups)</div>
+                        <div class="list-item">Train 500,000 AI professionals by 2027 via online platforms and institute collaborations</div>
+                        <div class="list-item">Aligns with national guidance - NITI Aayog's 2025 report urges specialized AI departments and CoEs</div>
+                        <div class="list-item">AI labs in schools as part of new policy</div>
+                        <div class="list-item">Telangana aims to leapfrog in AI combining talent development, research hubs, ethical governance <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">JNTU's Position & Capabilities</div>
+                        <div class="metric-box">NIRF 2025: <span class="statistic">94th</span> (overall score 46.74). Teaching resources <span class="statistic">75.17</span>, Inclusivity <span class="statistic">67.59</span>. Research lag <span class="statistic">22.40</span>, perception <span class="statistic">7.87</span></div>
+                        <div class="metric-box">Global rankings: ~#773 (IIIT-H #508, IIT-H #7 nation)</div>
+                        <div class="metric-box">Extensive infrastructure, thousands of affiliated colleges</div>
+                        <div class="metric-box">Needs stronger research output, industry linkages</div>
+                        <div class="metric-box">AI/ML degrees and research centers but no dedicated AI CoE yet</div>
+                        <div class="metric-box">Competitors: IIT-H, IIIT-H, national institutes, private universities</div>
+                        <div class="metric-box">Strategic implication: Can leverage state support (Education Commission) for faculty hiring, R&D, industry partnerships <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Industry Ecosystem & Partnerships</div>
+                        <div class="list-item">Hyderabad/Telangana: Leading tech and manufacturing hub</div>
+                        <div class="list-item">Global IT firms: Microsoft, Amazon, Infosys</div>
+                        <div class="list-item">Major R&D centers: Google, NVIDIA</div>
+                        <div class="list-item">Vibrant startup scene: T-Hub, WE-Hub</div>
+                        <div class="list-item">High-end manufacturing: semiconductors, pharma</div>
+                        <div class="list-item">Aerospace/defense growing: <span class="statistic">25+ aerospace/defense firms</span>, 1,500 MSMEs</div>
+                        <div class="list-item">Major projects: Tata-Safran aero-engine plant, JSW UAV, Premier Explosives</div>
+                        <div class="list-item">AI City Hyderabad: 200-acre dedicated campus with NASSCOM, global partners</div>
+                        <div class="list-item">Ranks among India's top 3 urban destinations for FDI in R&D, AI, data centers</div>
+                        <div class="list-item">Potential partnerships from IT giants, local unicorns, PE/VC capital</div>
+                        <div class="list-item">International ties: UNESCO AI ethics, US/Australia tech agencies <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">National AI Strategy & Best Practices</div>
+                        <div class="list-item">India's AI strategy (NITI Aayog 2018/2022): "AI for All" - integrating across governance, education, health</div>
+                        <div class="list-item">Creating Centers of Research Excellence</div>
+                        <div class="list-item">Skilling at scale</div>
+                        <div class="list-item">NITI 2025 explicitly urges CoEs in premier institutions</div>
+                        <div class="list-item">AI+X interdisciplinary programs</div>
+                        <div class="list-item">Faculty-industry exchange</div>
+                        <div class="list-item">Other states: Karnataka's 30+ focus groups for education policy vs Telangana's lean TEC</div>
+                        <div class="list-item">AP Nadu-Nedu model (Murali-designed) shows government programs can scale quickly</div>
+                        <div class="list-item">AI CoE models: IIIT-H AI Research Center, IIT Kanpur's CoE in Smart Mobility</div>
+                        <div class="list-item">Funding: government grants (DST), industry chairs, international grants (USAID, EU Horizon)</div>
+                        <div class="list-item">UNESCO partnership positions Telangana for UN/World Bank/CSR funds <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Funding Sources & Sustainability</div>
+                        <div class="list-item"><span class="highlight-text">State Budget</span>: IT, Education, Industry Departments. Telangana Innovation Policy or Education Commission grants</div>
+                        <div class="list-item"><span class="highlight-text">Central Govt</span>: MeitY and DST programs (PHOTONICS, ATIIR, Ubiquitous AI centres)</div>
+                        <div class="list-item"><span class="highlight-text">Industry</span>: CSR or direct investment (Google, Microsoft funded research labs)</div>
+                        <div class="list-item"><span class="highlight-text">PPP/Donations</span>: Tech entrepreneurs, philanthropic foundations (Tata Trusts)</div>
+                        <div class="list-item"><span class="highlight-text">International</span>: UNESCO, World Bank, UNDP for AI ethics mission</div>
+                        <div class="list-item"><span class="highlight-text">Revenue</span>: Consultancy, patent licensing, executive training, continuing education <span class="citation">[1]</span></div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Risks & Strategic Positioning</div>
+                        <div class="list-item">Talent shortages (fewer than 500 AI PhDs annually)</div>
+                        <div class="list-item">Many institutions lack sufficient faculty</div>
+                        <div class="list-item">Mitigation: aggressive skilling, attracting experts via incentive fellowships</div>
+                        <div class="list-item">Institutional risk: TEC initially set up without domain subcommittees</div>
+                        <div class="list-item">Chair also convenor - blurs governance lines</div>
+                        <div class="list-item">Risk of over-centralization or conflicting mandates</div>
+                        <div class="list-item">CoE proposal must clarify roles, ensure academic autonomy</div>
+                        <div class="list-item">Competitive risk: Karnataka, Tamil Nadu also pushing AI education</div>
+                        <div class="list-item">IISC Bangalore's AI center, TVS-sponsored labs in Chennai</div>
+                    </div>
+                </div>
+
+                <div class="references">
+                    <h3>References</h3>
+                    <div class="reference-item">[1] GPT-4 Strategic Analysis - Multi-Stakeholder Research - December 2025</div>
+                    <div class="reference-item">[2] Murali's Nadu-Nedu Program and School Transformation Initiative</div>
+                    <div class="reference-item">[3] JNTU Hyderabad NIRF Rankings and Capabilities Assessment</div>
+                    <div class="reference-item">[4] Telangana AI Policy Framework and Strategy Documentation</div>
+                    <div class="reference-item">[5] Minister Sridhar Babu - AI City Hyderabad Initiative</div>
+                    <div class="reference-item">[6] Telangana AI Innovation Hub Establishment</div>
+                    <div class="reference-item">[7] National AI Strategy (NITI Aayog Guidelines)</div>
+                    <div class="reference-item">[8] Hyderabad Tech Ecosystem and Industry Partnership Opportunities</div>
+                    <div class="reference-item">[9] UNESCO AI Ethics Collaboration and International Partnerships</div>
+                    <div class="reference-item">[10] Funding Sources and Sustainability Models for AI CoEs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const model = this.getAttribute('data-model');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                document.getElementById(model).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
