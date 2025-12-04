@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JNTU AI CoE – Research Dossiers</title>
+  <style>
+    :root {
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+
+      --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-lg: 16px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+
+      --duration-fast: 150ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+      --container-lg: 1000px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: rgba(245, 245, 245, 1);
+        --color-text-secondary: rgba(245, 245, 245, 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-secondary: rgba(119, 124, 124, 0.15);
+        --color-secondary-hover: rgba(119, 124, 124, 0.25);
+        --color-border: rgba(119, 124, 124, 0.3);
+        --color-card-border: rgba(119, 124, 124, 0.2);
+        --color-card-border-inner: rgba(119, 124, 124, 0.2);
+        --color-btn-primary-text: var(--color-slate-900);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: var(--font-size-base); }
+    body { margin: 0; font-family: var(--font-family-base); background-color: var(--color-background); color: var(--color-text); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+    h1 { font-size: var(--font-size-3xl); line-height: 1.2; }
+    h2 { font-size: var(--font-size-2xl); line-height: 1.3; }
+    p { margin: 0 0 var(--space-12) 0; }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:hover { color: var(--color-primary-hover); text-decoration: underline; }
+
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.85));
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .header { background: linear-gradient(to bottom, rgba(31, 33, 33, 0.95), rgba(31, 33, 33, 0.9)); }
+    }
+
+    .header-inner {
+      max-width: var(--container-lg); margin: 0 auto; padding: var(--space-12) var(--space-16);
+      display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; justify-content: space-between;
+    }
+
+    .title-block { display: flex; flex-direction: column; gap: 2px; }
+    .title-label { font-size: var(--font-size-xs); text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-secondary); }
+    .title-main { display: flex; align-items: center; gap: var(--space-8); }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-full);
+      font-size: var(--font-size-xs); background-color: var(--color-secondary); color: var(--color-text-secondary);
+    }
+
+    .badge-dot { width: 6px; height: 6px; border-radius: 999px; background-color: var(--color-primary); margin-right: 4px; }
+
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--font-size-xs); color: var(--color-text-secondary);
+    }
+
+    .meta span::before { content: "•"; margin: 0 6px; opacity: 0.5; }
+    .meta span:first-child::before { content: ""; margin: 0; }
+
+    .tabs {
+      display: flex; border-bottom: 1px solid var(--color-border); margin-top: var(--space-12);
+      gap: 2px; overflow-x: auto; padding-bottom: 2px;
+    }
+
+    .tab {
+      position: relative; padding: 8px 14px; border-radius: var(--radius-full); border: 1px solid transparent;
+      font-size: var(--font-size-sm); color: var(--color-text-secondary); background-color: transparent;
+      cursor: pointer; white-space: nowrap; transition: all var(--duration-fast) var(--ease-standard);
+    }
+
+    .tab:hover { background-color: var(--color-secondary-hover); color: var(--color-text); }
+
+    .tab--active {
+      background-color: var(--color-primary); color: var(--color-btn-primary-text);
+      border-color: var(--color-primary); box-shadow: var(--shadow-sm);
+    }
+
+    .tab--active:hover { background-color: var(--color-primary-hover); }
+
+    .main { flex: 1; }
+    .main-inner { max-width: var(--container-lg); margin: 0 auto; padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-16); }
+
+    .info-card {
+      background-color: var(--color-surface); border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border); box-shadow: var(--shadow-sm);
+      padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8);
+    }
+
+    .info-card-header { display: flex; justify-content: space-between; gap: var(--space-8); align-items: center; }
+    .info-title { font-size: var(--font-size-lg); }
+    .pill { border-radius: var(--radius-full); padding: 4px 10px; font-size: var(--font-size-xs); background-color: var(--color-secondary); color: var(--color-text-secondary); }
+    .note { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+
+    .content-card {
+      background-color: var(--color-surface); border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border-inner); box-shadow: var(--shadow-md);
+      overflow: hidden; display: flex; flex-direction: column; max-height: calc(100vh - 220px);
+    }
+
+    .content-toolbar {
+      padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--color-card-border-inner);
+      display: flex; justify-content: space-between; gap: var(--space-8); align-items: center;
+    }
+
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+    .toolbar-title { font-size: var(--font-size-sm); font-weight: 500; }
+    .toolbar-tag { font-size: var(--font-size-xs); padding: 2px 8px; border-radius: var(--radius-full); background-color: var(--color-secondary); color: var(--color-text-secondary); }
+    .toolbar-right { display: flex; gap: var(--space-8); align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px;
+      border-radius: var(--radius-base); border: 1px solid var(--color-border); background-color: var(--color-surface);
+      color: var(--color-text); font-size: var(--font-size-xs); cursor: pointer; gap: 6px;
+      transition: all var(--duration-fast) var(--ease-standard);
+    }
+
+    .btn:hover { background-color: var(--color-secondary-hover); transform: translateY(-0.5px); }
+    .btn-icon { font-size: 12px; opacity: 0.9; }
+
+    .content-body {
+      padding: var(--space-12); overflow: auto; font-size: var(--font-size-sm); line-height: 1.6;
+      white-space: pre-wrap; word-wrap: break-word; font-family: var(--font-family-base);
+    }
+
+    .content-body strong { font-weight: 600; }
+    .content-body em { font-style: italic; }
+
+    .footer {
+      border-top: 1px solid var(--color-border); padding: var(--space-12) var(--space-16);
+      font-size: var(--font-size-xs); color: var(--color-text-secondary); text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: var(--font-size-2xl); }
+      .content-card { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-inner">
+        <div class="title-block">
+          <span class="title-label">JNTU AI CoE – Strategic Dossiers</span>
+          <div class="title-main">
+            <h1>Deep Research Comparatives</h1>
+            <span class="badge"><span class="badge-dot"></span>Internal Briefing View</span>
+          </div>
+        </div>
+        <div class="meta">
+          <span>Prepared for JNTU / Telangana AI leadership</span>
+          <span>Three AI agents: Perplexity, Grok, ChatGPT</span>
+        </div>
+        <nav class="tabs" aria-label="Model tabs">
+          <button class="tab tab--active" type="button" data-tab="perplexity">Perplexity</button>
+          <button class="tab" type="button" data-tab="grok">Grok</button>
+          <button class="tab" type="button" data-tab="chatgpt">ChatGPT</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="main-inner">
+        <section class="info-card" aria-label="Overview">
+          <div class="info-card-header">
+            <div>
+              <h2 class="info-title">How to read this page</h2>
+              <p class="note">Each tab shows the full narrative content extracted from that model's PDF, followed by a compact list of external references / citations it used. This is meant for respectful, professional internal comparison.</p>
+            </div>
+            <span class="pill">Full content + references per model</span>
+          </div>
+        </section>
+
+        <section class="content-card" aria-label="Document content">
+          <div class="content-toolbar">
+            <div class="toolbar-left">
+              <span class="toolbar-title" id="docTitle">Perplexity – Strategic Intelligence Dossier</span>
+              <span class="toolbar-tag" id="docTag">Source: perplexity.pdf</span>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn" type="button" id="scrollTopBtn"><span class="btn-icon">↑</span>Top</button>
+            </div>
+          </div>
+          <div class="content-body" id="contentBody" aria-labelledby="docTitle"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      View built locally from your three research PDFs (perplexity.pdf, grok.pdf, chatgpt.pdf). For internal benchmarking and proposal refinement.
+    </footer>
+  </div>
+
+  <script>
+    const models = {
+      perplexity: {
+        title: "Perplexity – Strategic Intelligence Dossier",
+        tag: "Source: perplexity.pdf",
+        content: `Strategic Intelligence Dossier: JNTU AI Center of Excellence Proposal
+Comprehensive Research Report
+
+Summary of Key Research Findings
+
+I have completed an extensive deep research analysis of your JNTU AI Center of Excellence proposal document and prepared a comprehensive Strategic Intelligence Dossier addressing all 220+ research questions across 22 domains, with balanced focus on both Mr. Akunuri Murali, IAS and Hon'ble Minister D. Sridhar Babu.
+
+ABOUT MR. AKUNURI MURALI, IAS
+
+Current Role & Authority
+Chairperson of Telangana Education Commission (appointed October 2024, 2-year tenure). Reports directly to Chief Minister Revanth Reddy with significant influence over education policy and recommendations submitted to Deputy CM for implementation.
+
+Professional Background
+IAS 2006 batch (State Services route) with 38+ year career including:
+- CEO of SERP
+- Director General, State Archives  
+- District Collector, Jayashankar Bhupalpalli
+- Advisor to AP School Education Department (led Nadu-Nedu infrastructure program for 15,000+ schools)
+- UNDP international experience
+
+Core Vision
+Transform education from commercialized business venture back to constitutional right and public good. Key quote: "Some schools charging ₹22 lakh annually while failing quality standards." Advocates prioritizing government-run institutions with infrastructure, faculty development, and equity focus.
+
+Strategic Priorities
+- Faculty recruitment (80% posts unfilled in universities)
+- Government school infrastructure to international standards
+- Teacher accountability
+- Pre-primary education
+- Integrated school consolidation model
+- Community involvement in school development
+
+Decision-Making Style
+Data-driven, evidence-based, detail-oriented on implementation, willing to take controversial public stands on education reform.
+
+Key Questions He Asks
+- "How does this serve public good?"
+- "What's the evidence?"
+- "How does this impact marginalized students?"
+- "Where are faculty/resources coming from?"
+
+Assessment of JNTU
+NIRF 2025 rank 94 nationally.
+Strengths: Teaching/learning resources (75.17), Inclusivity & outreach (67.59)
+Weaknesses: Research output (22.40), Perception (7.87)
+
+Key Pain Points Identified by Murali
+- Faculty vacancy crisis (80% unfilled)
+- Learning crisis from years of mismanagement
+- Commercialization excluding poor students
+- Inadequate budget allocation
+- Quality issues despite high fees
+- Faculty–industry relevance mismatch
+
+ABOUT HON'BLE MINISTER D. SRIDHAR BABU
+
+Current Designation & Authority
+Minister for Information Technology, Electronics & Communications, Industries & Commerce, Legislative Affairs (sworn in December 7, 2023). Senior Congress leader with 5 consecutive MLA wins from Manthani (latest majority 31,380 votes, Dec 2023). Holds significant cabinet influence and close relationship with CM Revanth Reddy.
+
+Educational Background
+- B.A., LL.B., University of Delhi
+- M.A. Political Science, University of Hyderabad
+- Practiced law at AP High Court (1998–1999)
+- Former Minister for Higher Education, Civil Supplies, Legislative Affairs in unified AP
+
+Strategic Vision
+Position Telangana as world's AI capital and "AI command center" combining:
+- Silicon Valley (innovation)
+- Shenzhen (manufacturing)
+- Singapore (governance)
+
+Three-pronged approach:
+1. AI-first government transformation
+2. 200-acre AI City hub
+3. Workforce training of 2 lakh AI engineers
+
+Immediate Priorities (Next 6–12 Months)
+1. Accelerate AI City development (near international airport)
+2. Launch AI University (within 2 months from Dec 2025)
+3. Modernize ITIs with robotics (₹2,324 crore Tata partnership)
+4. Upskill 10+ lakh people in AI
+5. Build international partnerships (Microsoft, Google, Meta, UAE, Harvard etc.)
+
+TWO-TIER PROPOSAL STRATEGY
+
+Tier 1 – Convincing Mr. Akunuri Murali (Gatekeeper)
+Opening frame: "JNTU AI CoE positions government technical education as leading AI research center, ensuring quality talent development and faculty excellence."
+
+Primary angle: Faculty development and career growth
+
+Evidence to Present:
+1. Faculty requirements & development plan (40–60 new positions, retention schemes, AI training programs)
+2. Infrastructure & sustainability (detailed specs, phased rollout, long-term funding model)
+3. Teaching quality integration (practical curriculum with outcome metrics, internships, equity provisions)
+4. Governance & accountability (transparent governance, faculty-inclusive decision making)
+
+Tier 2 – Enabling Murali to Successfully Pitch to the Minister
+Opening frame for Minister: "JNTU AI CoE accelerates Telangana's AI research capacity, produces industry-ready engineers, and integrates with AI City and AI University."
+
+CRITICAL SUCCESS FACTORS
+- Strategic Alignment: Tight link to TEC reform agenda and Telangana Education Policy
+- Executive Sponsorship: Championing by both Murali and Babu
+- Robust Evidence & Pilots: Small pilots with clear metrics before wide rollout
+- Industry Partnerships: MoUs from GCCs and AI startups
+- Academic Rigor: High-caliber faculty recruitment and entrepreneurship culture
+- Financial Sustainability: Mixed funding model (state + IndiaAI + CSR + industry)
+- Risk Mitigation: Clear governance lines, independent advisory council
+
+REFERENCES
+[1] NIRF 2025 engineering rankings and JNTU metrics
+[2] Telangana Education Commission official communications
+[3] News coverage on Murali's education reform initiatives
+[4] News coverage on Sridhar Babu's AI vision and MoUs
+[5] NITI Aayog National Strategy for Artificial Intelligence
+[6] IndiaAI Mission documentation
+[7] Telangana IT Department official statements
+[8] Press releases on AI City, AI University developments
+[9] T-Hub and MATH CoE case studies
+[10] JNTU official materials and MoUs`
+      },
+      grok: {
+        title: "Grok – Strategic Intelligence Analysis",
+        tag: "Source: grok.pdf",
+        content: `Comprehensive Strategic Intelligence: Navigating Decision Layers for JNTU AI CoE Success
+
+EXECUTIVE OVERVIEW
+
+The JNTU AI CoE proposal bridges Telangana's education reform agenda with its AI-driven growth strategy.
+
+Two Central Figures:
+- Mr. Akunuri Murali, IAS (Retd.) – Chairperson, Telangana Education Commission (TEC)
+- Hon'ble Minister D. Sridhar Babu – IT, Industries & Commerce Minister
+
+Both share inclusive, AI-enabled prosperity goals but differ in emphasis:
+- Murali: equity, ethics, rural access, systemic correction
+- Babu: scale, competitiveness, investments, global positioning
+
+Key Context
+- Telangana targeting $3 trillion economy by 2047
+- Telangana AI market projected at $17 billion by 2027
+- Hyderabad holds ~21% of India's GCC presence (355+ GCCs, 70 new in 2024)
+- JNTU: NIRF 2025 rank 94, strong outreach (67.59) but weaker research (22.40)
+
+PART I: MR. AKUNURI MURALI – GATEKEEPER PROFILE (45% focus)
+
+Professional Trajectory
+- 2006-batch IAS; roles in rural development (MGNREGS in AP), UNDP consulting, AP Education advisor, TEC Chairperson (2024–)
+- 40+ years public service
+- Evidence-driven reformer known for speaking openly about farmer suicides, failed projects, and commercialization of education
+
+Vision for Technical Education
+- Identifies 80% faculty vacancy in universities and 14% girl dropout rates
+- Advocates 20% budget allocation to education (current ~7.9%)
+- Promotes AI for personalized learning (e.g., ODL reforms based on 34 platforms studied)
+- Maintains strong focus on equity
+
+Decision & Communication Style
+- Formal, data-oriented, demanding equity metrics and pilot evidence
+- Prefers 6–12 month pilots before large-scale expansion
+- Conservative on scalability; open to innovation with safeguards
+
+Implications for AI CoE
+Needs to see:
+- Rural AI skilling pilots (50,000 students, 200,000 engineers pipeline)
+- Evidence of faculty development and research uplift
+- Clear governance guardrails
+
+Will reject:
+- Overly ambitious proposals without pilot data
+- Urban-biased initiatives without rural equity focus
+
+PART II: HON'BLE MINISTER D. SRIDHAR BABU – VISIONARY AUTHORITY (45% focus)
+
+Political & Professional Profile
+- Five-term MLA from Manthani; senior Congress leader
+- Past portfolios: Higher Education, Civil Supplies, Legislative Affairs
+- Key initiatives: ₹3.2 lakh crore investments (2023–2025), 70 new GCCs, AI City (200 acres)
+
+Ministerial Vision for IT & Tech
+Aims to make Telangana an "AI Garage" for the world
+
+Priorities:
+- AI City (with NVIDIA MoU)
+- TGDeX – large-scale, AI-driven data exchange
+- 100 GCCs by 2025
+- TAIH hub (top 20 global AI hub by 2035)
+- Talent: 5 lakh–1 million AI-skilled professionals
+
+Industry Engagement
+- Close ties with NASSCOM, HYSEA, GCC leaders
+- Uses PPP and CSR (e.g., Tech Mahindra education CSR) as principal funding levers
+- Looks for: Clear ROI (30–50% productivity gains), Jobs created (5,000+ direct jobs), Integration with AI City
+
+TWO-TIER PROPOSAL STRATEGY (GROK FRAMING)
+
+Tier 1 – Convince Murali (Gatekeeper)
+Position CoE as:
+- Extension of TEC reforms
+- Ethical AI bridge into government education
+
+Concrete offers:
+- AI tutors for 1 crore rural learners by 2027
+- Pilots in government schools with clear metrics
+- Use PPP models (T-Hub MATH style) for sustainability
+- Show social ROI: 30–50% productivity gains
+
+Tier 2 – Empower Murali to Sell to Babu
+Give Murali:
+- Economic multipliers narrative (200,000 AI engineers for 355+ GCCs, ₹500 crore partnerships)
+- Dashboards / KPI framing aligned to Babu's AI City metrics
+
+ACTIONABLE RECOMMENDATIONS
+
+Framing for Murali: "Ethical AI Bridge" – pilots in rural schools, governance, teacher training, equity dashboards
+
+Framing for Babu: "Economic AI Engine" – ROI dashboards, jobs, exports, projects plugging into AI City/IndiaAI/TAIH
+
+Risk Mitigation:
+- Funding: diversified mix (central 50%, CSR 25%, state 25%)
+- Execution: 6-month pilot with pre-agreed KPIs
+- Governance: transparent CoE board with government + industry
+
+REFERENCES
+[1] Telangana Budget 2025–26 allocations
+[2] NIRF 2025 engineering rankings
+[3] News on Telangana's AI City, AI University positioning
+[4] GCC growth coverage and investment figures
+[5] T-Hub's MATH AI/ML CoE case studies
+[6] NITI Aayog's National Strategy for AI and IndiaAI Mission
+[7] JNTU official communications
+[8] Telangana IT Dept and media coverage of initiatives
+[9] Telangana startup ecosystem and AI talent gap reports
+[10] National and state-level AI policy documents`
+      },
+      chatgpt: {
+        title: "ChatGPT – Executive Intelligence Brief",
+        tag: "Source: chatgpt.pdf",
+        content: `Executive Intelligence Brief: JNTU AI Center of Excellence Proposal
+ChatGPT Analysis
+
+DECISION-MAKER PROFILES
+
+Akunuri Murali (Retd. IAS) – Chairperson, Telangana Education Commission (since Sept 2024)
+
+Track Record & Profile
+- Four-decade bureaucrat known for transforming government education (Andhra Pradesh's Nadu-Nedu school reform)
+- Extensive rural development experience: mobilized millions into self-help groups and MGNREGS
+- Detail-oriented and data-driven: personally inspects school facilities and mid-day meals, pushes for "big schools" consolidation
+- Strong critic of costly private schooling; advocates strengthening government schools, higher funding, filling 80% vacant faculty positions
+- Chairs focus group on school infrastructure under Telangana's new education policy
+
+Technology & Higher Education View
+- Likely early adopter of technology in education: advocates AI-driven personalization in open-distance learning (ODL)
+- Deeply concerned about higher-education quality: repeatedly calls out faculty shortages and poor teaching environments
+- Acts as key gatekeeper for academic initiatives at JNTU
+
+D. Sridhar Babu – Minister for IT, Electronics & Communications, Industries & Commerce
+
+Profile
+- Five-time MLA (Manthani), senior Congress leader
+- Educated at Nizam College and University of Hyderabad (former cricketer)
+- Has held Higher Education, Civil Supplies, and Legislative Affairs portfolios in unified AP
+- Vision: tech-centric growth, upgrading Hyderabad into global AI-product engineering hub
+- Goal: boost IT exports from $30B to $200B by 2030
+
+Champions Telangana's Tech Ecosystem
+Describes Hyderabad as blend of:
+- Silicon Valley (innovation)
+- Shenzhen (manufacturing)
+- Singapore (governance)
+
+Building AI Infrastructure:
+- 200-acre "Global AI City"
+- State AI University
+- AI Innovation Hub
+
+TELANGANA'S AI & INNOVATION AMBITION
+
+Launched "AI-Powered Telangana" strategy (2024) to be national AI leader
+
+Flagship Initiatives:
+- TGDeX (Telangana Data Exchange), India's first AI-driven data-sharing platform
+- AI City, AI University, and AI Innovation Hub
+- AI City: 200-acre campus co-locating R&D labs, startups, GCCs, and CoEs
+
+Targets:
+- $5–$10 billion AI economy
+- $2.4 billion fund for AI-driven healthcare & life sciences startups
+
+Hyderabad Strength:
+- ~21% of India's GCC space
+- 160% jump in startup funding in 2024 (~$571M)
+- Hosts major MNC tech firms (Google, Microsoft, Amazon, Salesforce, Oracle, Dell)
+
+STRATEGIC INSIGHTS – MURALI
+
+Education Reform Agenda
+- Values infrastructure, quality, accountability (demonstrated through Nadu-Nedu & SHG reforms)
+- Any AI CoE proposal must link to: teacher training, curriculum innovation, learning outcomes
+
+Public Schools Focus
+- Only ~46% of Telangana's children in government schools
+- Wants public schools attractive and high-quality
+- AI applications uplifting government education (e.g., adaptive learning for rural students) will strongly appeal
+
+Evidence Orientation
+- Uses data-rich surveys (e.g., 7,500 schools with single-teacher grades)
+- Expects: baseline studies and benchmarks, clear before/after metrics
+
+Higher Education Quality
+- Highlights: 80% vacant faculty posts, poor teaching environments
+- Expects AI CoE to: address faculty development, improve curriculum relevance through industry ties
+
+Accountability & Pilots
+- Demands: transparency (e.g., post-incident quality monitoring)
+- Supports: short-term pilot projects with hard metrics (dropout rates, learning gains, tool utilization)
+
+STRATEGIC INSIGHTS – MINISTER SRIDHAR BABU
+
+Tech Vision
+- Mission-driven on AI: speaks of AI City, AI University, AI Hub, rapid upskilling
+- JNTU AI CoE must: explicitly link to these anchors, offer joint programs, research clusters, talent pipelines
+
+Economic Impact
+- Benchmarks: IT exports, GCC growth, AI investment volumes
+- Expects proposal to: quantify startups, patents, research grants, exports, show CoE feeding into AI ecosystem
+
+Skill Development
+- Emphasizes: skilling/reskilling/upskilling for future jobs
+- Wants CoE to: run strong training pipelines (certifications, industry internships, executive programs)
+
+Global Ambitions
+- Uses global positioning narrative: AI summits, foreign partnerships
+- CoE should: propose international lab collaborations, build multi-university consortia
+
+TWO-TIER ENGAGEMENT STRATEGY
+
+Tier 1 – Engagement with Murali
+Frame CoE primarily as: Education innovation / quality project
+
+Emphasize:
+- Teacher upskilling in AI-supported pedagogy
+- AI tools for personalized learning and bridging urban–rural gaps
+- Pilots in under-resourced schools and universities
+
+Provide:
+- Concrete data and plans (school infrastructure baselines, per-student funding logic)
+- Successful edtech precedents (Kerala, AP's Nadu-Nedu, etc.)
+
+Tier 2 – Engagement with Minister
+Frame CoE as: Strategic economic initiative and AI ecosystem anchor
+
+Emphasize:
+- Thousands of engineers trained in applied AI
+- Startups, patents, exports linked to AI City and IndiaAI
+- Integration with State AI Hub and citizen service targets (300 AI-based services by 2027)
+
+CRITICAL SUCCESS FACTORS
+
+1. Strategic Alignment: Tight link to TEC reform and Telangana Education Policy, IT & Industries AI roadmap
+
+2. Executive Sponsorship: Dual champions (Murali for education/equity/quality, Babu for AI economy/investments/jobs)
+
+3. Robust Evidence & Pilots: Start with pilot projects, demonstrate gains, use success as basis for scaled funding
+
+4. Industry Partnerships: Secure MoUs from GCCs and AI startups (internships, sponsored research, co-funded labs)
+
+5. Academic Rigor: Recruit high-caliber faculty, ensure strong research + entrepreneurship culture
+
+6. Transparent Communication: Regular progress reviews with TEC and IT Dept, public milestones at summits/events
+
+7. Financial Sustainability: Mixed model (state grants + IndiaAI/MeitY/DST + CSR + industry R&D), plan for self-sustainability
+
+8. Risk Mitigation: Clarify governance lines, independent advisory council, willingness to iterate
+
+9. Legacy Positioning: Frame as part of Telangana 2047 vision, signature institution for Murali–Babu era
+
+REFERENCES
+[1] News and profiles on Murali's Nadu-Nedu reforms and TEC role
+[2] Media reports on TEC infrastructure focus and drop-out reduction
+[3] Coverage of Telangana's "AI-Powered Telangana" strategy and TGDeX
+[4] Press releases on IndiaAI Mission and NITI Aayog AI CoE model
+[5] Articles on major GCCs and tech firms in Hyderabad
+[6] Reports on 2024 startup funding surge and AI investments
+[7] Speeches and coverage of JNTUH alumni meet and Sridhar Babu's calls for CoEs
+[8] Policy pieces on Telangana Education Policy (TEP) and digital transformation
+[9] NITI Aayog national AI strategy PDF and related briefings
+[10] JNTU official materials on alumni success, MoUs, and R22 AI/ML curriculum`
+      }
+    };
+
+    const tabs = document.querySelectorAll(".tab");
+    const docTitle = document.getElementById("docTitle");
+    const docTag = document.getElementById("docTag");
+    const contentBody = document.getElementById("contentBody");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    function renderModel(id) {
+      const model = models[id];
+      docTitle.textContent = model.title;
+      docTag.textContent = model.tag;
+      contentBody.textContent = model.content;
+      contentBody.scrollTop = 0;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-tab");
+        tabs.forEach((t) => t.classList.remove("tab--active"));
+        tab.classList.add("tab--active");
+        renderModel(id);
+      });
+    });
+
+    scrollTopBtn.addEventListener("click", () => {
+      contentBody.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderModel("perplexity");
+  </script>
+</body>
+</html>
