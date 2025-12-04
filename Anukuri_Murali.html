@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perplexity • Grok • ChatGPT – Comparative Dossiers</title>
+  <style>
+    /* === Perplexity Design System (from instructions) === */
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+        0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+
+      --color-bg-tab-perplexity: var(--color-bg-1);
+      --color-bg-tab-grok: var(--color-bg-5);
+      --color-bg-tab-chatgpt: var(--color-bg-3);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+      }
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-background);
+      color: var(--color-text);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    p {
+      margin: 0 0 var(--space-12) 0;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--color-primary-hover);
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-16);
+      max-width: var(--container-xl);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: var(--space-24);
+      }
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-main {
+      flex: 1;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+      margin-bottom: var(--space-16);
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .header-title h1 {
+      font-size: var(--font-size-3xl);
+    }
+
+    .header-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      max-width: 640px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-4) var(--space-10);
+      border-radius: var(--radius-full);
+      background-color: var(--color-secondary);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-xs);
+      gap: var(--space-6);
+    }
+
+    .tabs {
+      display: flex;
+      gap: var(--space-8);
+      margin-bottom: var(--space-16);
+      overflow-x: auto;
+      padding-bottom: var(--space-4);
+    }
+
+    .tab-button {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: var(--space-8) var(--space-16);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-6);
+      transition: background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+      white-space: nowrap;
+    }
+
+    .tab-button span.pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: rgba(var(--color-info-rgb, 98,108,113),0.6);
+    }
+
+    .tab-button[data-tab="perplexity"] span.pill {
+      background-color: var(--color-teal-500);
+    }
+    .tab-button[data-tab="grok"] span.pill {
+      background-color: rgba(147, 51, 234, 1);
+    }
+    .tab-button[data-tab="chatgpt"] span.pill {
+      background-color: rgba(34, 197, 94, 1);
+    }
+
+    .tab-button:hover {
+      background-color: var(--color-secondary);
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .tab-button[aria-selected="true"][data-tab="perplexity"] {
+      background-color: var(--color-bg-tab-perplexity);
+    }
+    .tab-button[aria-selected="true"][data-tab="grok"] {
+      background-color: var(--color-bg-tab-grok);
+    }
+    .tab-button[aria-selected="true"][data-tab="chatgpt"] {
+      background-color: var(--color-bg-tab-chatgpt);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr);
+      gap: var(--space-16);
+      align-items: flex-start;
+    }
+
+    @media (min-width: 1024px) {
+      .layout-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .card-header {
+      padding: var(--space-12) var(--space-16);
+      border-bottom: 1px solid var(--color-card-border-inner);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-8);
+    }
+
+    .card-header h2 {
+      font-size: var(--font-size-lg);
+    }
+
+    .card-body {
+      padding: var(--space-16);
+      min-height: 0;
+    }
+
+    .card-section-title {
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-12);
+      margin-bottom: var(--space-12);
+    }
+
+    .meta-item-label {
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-4);
+    }
+
+    .meta-item-value {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-4) var(--space-10);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      gap: var(--space-6);
+      background-color: rgba(var(--color-success-rgb), 0.12);
+      color: var(--color-success);
+      border: 1px solid rgba(var(--color-success-rgb), 0.2);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: currentColor;
+    }
+
+    .content-scroll {
+      max-height: 480px;
+      overflow: auto;
+      padding-right: var(--space-8);
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    .content-scroll h3 {
+      font-size: var(--font-size-md);
+      margin-top: var(--space-16);
+      margin-bottom: var(--space-8);
+    }
+
+    .content-scroll h4 {
+      font-size: var(--font-size-sm);
+      margin-top: var(--space-12);
+      margin-bottom: var(--space-4);
+      text-transform: none;
+    }
+
+    .content-scroll ul {
+      padding-left: 1.2rem;
+      margin: 0 0 var(--space-12) 0;
+    }
+
+    .content-scroll li {
+      margin-bottom: var(--space-4);
+    }
+
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .sidebar-list li {
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid rgba(var(--color-border), 0.4);
+    }
+
+    .sidebar-list strong {
+      display: block;
+      color: var(--color-text);
+      margin-bottom: var(--space-4);
+    }
+
+    .footer {
+      padding: var(--space-16);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-secondary);
+      text-align: right;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-main">
+      <div class="container">
+        <header class="header">
+          <div class="header-title">
+            <h1>Strategic Dossiers by Model</h1>
+            <p class="header-subtitle">
+              Side‑by‑side view of three AI-generated intelligence briefs about Akunuri&nbsp;Murali, IAS
+              (Retd.) and the JNTU AI Center of Excellence proposal, organized by model:
+              <strong>Perplexity</strong>, <strong>Grok</strong>, and <strong>ChatGPT</strong>.
+            </p>
+          </div>
+          <div>
+            <div class="badge">
+              <span class="status-dot"></span>
+              <span>Internal comparison – not for public circulation</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="tabs" role="tablist" aria-label="Model tabs">
+          <button class="tab-button" role="tab" id="tab-perplexity" aria-selected="true"
+                  aria-controls="panel-perplexity" data-tab="perplexity">
+            <span class="pill"></span>
+            <span>Perplexity</span>
+          </button>
+          <button class="tab-button" role="tab" id="tab-grok" aria-selected="false"
+                  aria-controls="panel-grok" data-tab="grok">
+            <span class="pill"></span>
+            <span>Grok</span>
+          </button>
+          <button class="tab-button" role="tab" id="tab-chatgpt" aria-selected="false"
+                  aria-controls="panel-chatgpt" data-tab="chatgpt">
+            <span class="pill"></span>
+            <span>ChatGPT</span>
+          </button>
+        </nav>
+
+        <!-- Perplexity Panel -->
+        <section id="panel-perplexity" role="tabpanel" aria-labelledby="tab-perplexity">
+          <div class="layout-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-section-title">Model Output</div>
+                  <h2>Perplexity – Deep Research Synthesis</h2>
+                </div>
+                <div class="status-pill">
+                  <span class="status-dot"></span>
+                  <span>Executive intelligence brief</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="meta-grid">
+                  <div>
+                    <div class="meta-item-label">Focus</div>
+                    <div class="meta-item-value">
+                      358-question dossier on Akunuri&nbsp;Murali and JNTU AI CoE proposal
+                    </div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Style</div>
+                    <div class="meta-item-value">Top‑down strategic summary + success factors</div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Primary Use</div>
+                    <div class="meta-item-value">Proposal design &amp; stakeholder framing</div>
+                  </div>
+                </div>
+
+                <div class="content-scroll" aria-label="Perplexity content">
+                  <h3>Executive Characterization</h3>
+                  <p>
+                    Perplexity frames Mr.&nbsp;Akunuri&nbsp;Murali as a
+                    <strong>transformational leader</strong> whose mission is to turn Telangana’s government
+                    education system into an engine of excellence and equity. It stresses that
+                    <strong>understanding him is more critical than perfecting the proposal</strong>: if the AI CoE
+                    aligns with his priorities, he will champion it.
+                  </p>
+
+                  <h3>Top 10 Strategic Insights</h3>
+                  <ul>
+                    <li><strong>Equity over elitism:</strong> deep concern with commercialization; education is a right, not a business.</li>
+                    <li><strong>Infrastructure focus:</strong> “building as learning aid”; pioneered community‑contracting for schools.</li>
+                    <li><strong>Data‑driven decisions:</strong> expects metrics, evidence and accountability for every reform.</li>
+                    <li><strong>Comfort with scale:</strong> led transformation of ~31,000 schools; not afraid of large programs.</li>
+                    <li><strong>Research gap pain point:</strong> 80% faculty vacancies and weak university research ecosystems.</li>
+                    <li><strong>Social justice core:</strong> voluntary retirement over SC discrimination; willing to pay personal cost.</li>
+                    <li><strong>Pragmatic industry collaboration:</strong> supports partnerships if social mission and independence are preserved.</li>
+                    <li><strong>Direct communicator:</strong> blunt, sometimes controversial, expects honest, data‑backed dialogue.</li>
+                    <li><strong>Tech as democratization:</strong> favors AI and digital tools that reach marginalized communities.</li>
+                    <li><strong>Time‑bounded urgency:</strong> TEC tenure (2024–2026) drives rapid implementation of recommendations.</li>
+                  </ul>
+
+                  <h3>Why the AI CoE Can Succeed</h3>
+                  <ul>
+                    <li>Addresses the <strong>research and faculty crisis</strong> by building AI capacity and supporting over‑stretched universities.</li>
+                    <li>Supports the <strong>skill‑gap agenda</strong> through market‑relevant AI and data‑science training.</li>
+                    <li>Backs his <strong>infrastructure signature</strong> via world‑class labs and facilities.</li>
+                    <li><strong>Democratizes access</strong> to advanced AI within a government institution, not an elite private campus.</li>
+                    <li><strong>Bridges industry–academia</strong> through structured partnerships, aligned with his NASSCOM/industry outreach.</li>
+                    <li>Includes <strong>faculty‑development pipelines</strong> to upgrade teaching quality system‑wide.</li>
+                    <li>Drives <strong>student employability</strong> in high‑demand AI roles.</li>
+                  </ul>
+
+                  <h3>Must‑Include Design Elements</h3>
+                  <ul>
+                    <li>Explicit equity commitments (e.g., subsidized/free access for ~50% of students; SC/ST/BC quotas).</li>
+                    <li>Detailed sustainability model (government budget, CSR, endowment; no donor‑only dependence).</li>
+                    <li>Rural and tribal outreach (workshops, satellite labs, support for colleges beyond Hyderabad).</li>
+                    <li>Integration with all 423 JNTU‑affiliated colleges using a <strong>hub‑and‑spoke</strong> architecture.</li>
+                    <li>Faculty‑development programs that benefit the <strong>entire</strong> JNTU system.</li>
+                    <li>Clear, time‑bound milestones and KPIs (enrolment, placement, research output).</li>
+                    <li>Community governance structures (school‑management‑committee‑like bodies, student and faculty voice).</li>
+                    <li>Safeguards against industry capture and over‑commercialization.</li>
+                  </ul>
+
+                  <h3>Must‑Avoid Pitfalls</h3>
+                  <ul>
+                    <li>Positioning the CoE as an elite center for the top 5% only.</li>
+                    <li>Allowing private sector dominance or profit‑first language.</li>
+                    <li>Separating the CoE from JNTU’s core mission and campuses.</li>
+                    <li>Designing research‑only initiatives without direct benefit to students and teaching.</li>
+                    <li>Vague funding models or unsustainable donor dependence.</li>
+                  </ul>
+
+                  <h3>Decision‑Making Patterns</h3>
+                  <ul>
+                    <li>Approves initiatives that solve problems he has publicly flagged, foreground equity, and show pilots + scale.</li>
+                    <li>Rejects proposals that worsen inequality, lack implementation details, or contradict his stated principles.</li>
+                  </ul>
+
+                  <h3>Recommended Framing</h3>
+                  <p>
+                    The brief concludes that the winning strategy is:
+                    <strong>deep understanding → strategic alignment → irrefusable proposal</strong>, where the CoE is
+                    pitched as a <em>mechanism to implement Murali’s own transformation agenda</em>, not an external project.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <aside class="card" aria-label="Perplexity quick facts">
+              <div class="card-header">
+                <div class="card-section-title">Perplexity Snapshot</div>
+              </div>
+              <div class="card-body">
+                <ul class="sidebar-list">
+                  <li>
+                    <strong>Document Type</strong>
+                    High‑level synthesis of a 20‑page strategic intelligence dossier (“Deep Research” answer to 358 questions).
+                  </li>
+                  <li>
+                    <strong>Primary Strength</strong>
+                    Very clear on <em>what Murali cares about</em> and <em>how to align proposal design</em>.
+                  </li>
+                  <li>
+                    <strong>Emphasis</strong>
+                    Equity, scale, infrastructure, and political timing for the JNTU AI CoE.
+                  </li>
+                  <li>
+                    <strong>Typical Use</strong>
+                    Steering committee briefing, VC level discussions, and first‑cut proposal architecture.
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Grok Panel -->
+        <section id="panel-grok" role="tabpanel" aria-labelledby="tab-grok" hidden>
+          <div class="layout-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-section-title">Model Output</div>
+                  <h2>Grok – Strategic Intelligence Dossier</h2>
+                </div>
+                <div class="status-pill">
+                  <span class="status-dot"></span>
+                  <span>Comprehensive multi‑domain profile</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="meta-grid">
+                  <div>
+                    <div class="meta-item-label">Focus</div>
+                    <div class="meta-item-value">
+                      30‑domain dossier on identity, career, decision patterns, and TEC mandate
+                    </div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Style</div>
+                    <div class="meta-item-value">Structured, domain‑wise reference report</div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Primary Use</div>
+                    <div class="meta-item-value">Background research &amp; stakeholder mapping</div>
+                  </div>
+                </div>
+
+                <div class="content-scroll" aria-label="Grok content">
+                  <h3>Executive Summary</h3>
+                  <p>
+                    Grok provides a <strong>Comprehensive Strategic Intelligence Dossier</strong> on
+                    Mr.&nbsp;Akunuri&nbsp;Murali, tracing his path from engineering and state services to rural
+                    development leadership and, finally, Chairperson of the Telangana Education Commission
+                    (TEC). It emphasizes his equity‑driven, anti‑corruption ethos and positions him as a
+                    gatekeeper for technical education reforms across Telangana.
+                  </p>
+
+                  <h3>Professional Identity & Career Foundation</h3>
+                  <h4>Educational Background</h4>
+                  <ul>
+                    <li>M.Tech (likely Civil Engineering) from NIT Warangal.</li>
+                    <li>Engineering foundation predates IAS promotion; entered services via state‑services route.</li>
+                    <li>No evidence of JNTU alumni status in this file; NIT Warangal cited as key anchor.</li>
+                  </ul>
+
+                  <h4>Complete Career Trajectory</h4>
+                  <ul>
+                    <li>State Engineer, Roads &amp; Buildings (AP): infrastructure projects before IAS promotion.</li>
+                    <li>CEO, SERP Telangana: rural poverty‑alleviation work with UNDP partnerships.</li>
+                    <li>District Collector, Jayashankar Bhupalpally: health and education infrastructure in tribal areas.</li>
+                    <li>MD &amp; VC, Telangana Seed Development Corporation: agriculture and seed‑quality reforms.</li>
+                    <li>Director General, State Archives: sidelined posting preceding VRS.</li>
+                    <li>Advisor, AP School Education (Nadu‑Nedu): major school‑infrastructure upgrade and digital monitoring.</li>
+                    <li>International Advisory roles (UNDP, Government of Laos) on rural development and governance.</li>
+                    <li>Chairperson, TEC (2024‑): steering education reforms from pre‑primary to higher/technical education.</li>
+                  </ul>
+
+                  <h3>Awards, Recognition & Reputation</h3>
+                  <ul>
+                    <li>No major national awards recorded; impact recognized more through reforms and case studies.</li>
+                    <li>Known for <strong>equity‑focused reforms</strong>, community participation, and digital monitoring.</li>
+                    <li>Seen by peers as principled and “inspiring”; his voluntary retirement seen as stand against discrimination.</li>
+                  </ul>
+
+                  <h3>Current Role & Scope of Authority</h3>
+                  <ul>
+                    <li>Chairperson of a lean TEC structure (1 chair + 3 members) with broad remit over education policy.</li>
+                    <li>Mandate covers NEP‑aligned reforms, skilling, digital learning, and infrastructure modernisation.</li>
+                    <li>Influence over state universities (including JNTU) via recommendations on faculty recruitment, funds, and policy.</li>
+                  </ul>
+
+                  <h3>Vision for Technical Education</h3>
+                  <ul>
+                    <li>Articulates a <strong>“skill‑centric, innovative”</strong> vision to fuel Telangana’s development.</li>
+                    <li>Wants balance of skills, research, and teaching (approx. 60/30/10 emphasis).</li>
+                    <li>Strongly emphasizes employability, entrepreneurship, faculty training, and integrated infrastructure.</li>
+                    <li>Views AI, ML, IoT and digital literacy as essential ingredients in future‑ready curricula.</li>
+                  </ul>
+
+                  <h3>Technology & Innovation Priorities</h3>
+                  <ul>
+                    <li>Previously deployed digital monitoring systems for school projects in AP.</li>
+                    <li>Advocates AI‑based personalization and hybrid models for access, especially for under‑resourced institutions.</li>
+                    <li>Regularly engages with tech industry forums (e.g., HYSEA Education Conclave on democratizing education).</li>
+                  </ul>
+
+                  <h3>Industry–Academia Collaboration Philosophy</h3>
+                  <ul>
+                    <li>Sees industry linkages as essential for employability and curriculum relevance.</li>
+                    <li>Supports MOUs, internships, co‑designed courses and sponsored research, subject to ethical guardrails.</li>
+                    <li>Stresses mutual benefit and regulation to avoid excessive commercialization.</li>
+                  </ul>
+
+                  <h3>Decision‑Making Framework</h3>
+                  <ul>
+                    <li>Criteria include equity, feasibility, sustainability, and pilot‑to‑scale pathways.</li>
+                    <li>Prefers evidence‑based proposals with clear KPIs and stakeholder consensus.</li>
+                    <li>Red‑flags: unrealistic claims, weak governance, over‑commercialization, and lack of stakeholder input.</li>
+                  </ul>
+
+                  <h3>Actionable Recommendations</h3>
+                  <p>
+                    Grok’s recommendations align proposal design with Murali’s filters: lead with ASER data,
+                    propose 1‑year pilots (e.g., 500 students then scale), emphasise industry‑backed yet
+                    fiscally prudent models, and build self‑sustaining labs and skilling pipelines that can be
+                    replicated state‑wide.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <aside class="card" aria-label="Grok quick facts">
+              <div class="card-header">
+                <div class="card-section-title">Grok Snapshot</div>
+              </div>
+              <div class="card-body">
+                <ul class="sidebar-list">
+                  <li>
+                    <strong>Document Type</strong>
+                    Long‑form strategic dossier with domain‑by‑domain breakdown.
+                  </li>
+                  <li>
+                    <strong>Primary Strength</strong>
+                    Rich, granular mapping of Murali’s career, networks, and TEC mandate.
+                  </li>
+                  <li>
+                    <strong>Emphasis</strong>
+                    Institutional scope, detailed responsibilities, and nuanced decision filters.
+                  </li>
+                  <li>
+                    <strong>Typical Use</strong>
+                    Deep briefings for high‑stakes meetings and drafting evidence‑rich background sections.
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ChatGPT Panel -->
+        <section id="panel-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt" hidden>
+          <div class="layout-grid">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-section-title">Model Output</div>
+                  <h2>ChatGPT – Executive Intelligence Brief</h2>
+                </div>
+                <div class="status-pill">
+                  <span class="status-dot"></span>
+                  <span>Decision‑maker playbook</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="meta-grid">
+                  <div>
+                    <div class="meta-item-label">Focus</div>
+                    <div class="meta-item-value">
+                      Executive brief + playbook for winning support for JNTU AI CoE
+                    </div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Style</div>
+                    <div class="meta-item-value">Narrative plus concrete messaging &amp; tactics</div>
+                  </div>
+                  <div>
+                    <div class="meta-item-label">Primary Use</div>
+                    <div class="meta-item-value">Pitch preparation &amp; communication strategy</div>
+                  </div>
+                </div>
+
+                <div class="content-scroll" aria-label="ChatGPT content">
+                  <h3>High‑Level Profile</h3>
+                  <p>
+                    ChatGPT describes Mr.&nbsp;Akunuri&nbsp;Murali as a retired IAS officer and
+                    <strong>Chairperson of the TEC</strong>, known for integrity, social‑justice orientation, and a
+                    career built around public education reform. It highlights symbolic gestures
+                    (e.g., taking his daughter to a government hospital) to illustrate his belief in
+                    strong public systems.
+                  </p>
+
+                  <h3>Strategic Insights</h3>
+                  <ul>
+                    <li>Frames education as a <strong>public right</strong>, sharply criticizing its conversion into “pure business.”</li>
+                    <li>Supports <strong>digital and distance learning</strong> and spearheaded AP’s Nadu‑Nedu modernisation.</li>
+                    <li>Relies heavily on <strong>data and international benchmarks</strong> when speaking and deciding.</li>
+                    <li>Uses broad stakeholder consultations (JNTU faculty, students, industry, NGOs) and public hearings.</li>
+                  </ul>
+
+                  <h3>Decision Criteria & Style</h3>
+                  <ul>
+                    <li>Looks for <strong>social impact</strong>, equity, and skill development alignment.</li>
+                    <li>Dislikes anything that appears <strong>profit‑driven or elitist</strong>.</li>
+                    <li>Communicates in a direct, factual manner and expects concise, evidence‑rich proposals.</li>
+                  </ul>
+
+                  <h3>Risks & Opportunities for the AI CoE</h3>
+                  <ul>
+                    <li>
+                      <strong>Risks:</strong> elitist positioning; fee‑only models; excessive corporate branding; lack of
+                      accountability or rural inclusion.
+                    </li>
+                    <li>
+                      <strong>Opportunities:</strong> tie AI CoE to <em>inclusive growth</em>, skill development, Hyderabad tech
+                      ecosystem, rural outreach, and adaptive learning tools for government schools.
+                    </li>
+                  </ul>
+
+                  <h3>Actionable Messaging (30‑Second Pitch)</h3>
+                  <p>
+                    The brief proposes a compact elevator pitch that:
+                  </p>
+                  <ul>
+                    <li>Opens with Telangana’s vision of inclusive growth and current gaps (e.g., 80% vacant faculty posts).</li>
+                    <li>Positions the CoE as a joint government–industry initiative to train teachers and students in AI.</li>
+                    <li>Promises tangible outputs: adaptive learning tools to improve government‑school quality.</li>
+                  </ul>
+
+                  <h3>Detailed Strategic Dossier Highlights</h3>
+                  <h4>The Person</h4>
+                  <ul>
+                    <li>Rural formative environment; empathy for marginalized communities.</li>
+                    <li>Career spans collector, archives DG, seed corporation MD, SERP CEO, advisor to AP government, and TEC chair.</li>
+                    <li>Voluntary retirement in 2019 over alleged caste‑based discrimination.</li>
+                    <li>Values integrity, commitment, and equity; frequently declares education a fundamental right.</li>
+                  </ul>
+
+                  <h4>The Professional</h4>
+                  <ul>
+                    <li>As TEC chair, leads broad policy reforms and topic‑specific studies (mid‑day meals, ODL, fee regulation).</li>
+                    <li>Influential across pre‑school to university, especially in technical education via TEC recommendations.</li>
+                    <li>Publicly highlights 80% faculty vacancies and underfunded university infrastructure.</li>
+                  </ul>
+
+                  <h4>The Decision‑Maker</h4>
+                  <ul>
+                    <li>Applies social‑impact and equity lens (e.g., girl‑dropout due to lack of toilets, SC/ST inclusion).</li>
+                    <li>Open to ambitious reforms if backed by pilots, data and clear accountability.</li>
+                    <li>Works through staged decision processes: analysis → consultations → recommendations.</li>
+                  </ul>
+
+                  <h3>Recommended Strategy for JNTU AI CoE</h3>
+                  <ul>
+                    <li><strong>Frame as equity + skills initiative:</strong> show direct impact on rural colleges, government schools, and under‑represented groups.</li>
+                    <li><strong>Leverage industry partnerships:</strong> CSR, mentorship, and co‑designed curricula from Hyderabad’s tech ecosystem.</li>
+                    <li><strong>Align with TEC and state policies:</strong> explicitly reference TEC reports and NEP‑related reforms.</li>
+                    <li><strong>Use measurable outcomes:</strong> placements, AI literacy improvements, patents, labs established in rural institutions.</li>
+                    <li><strong>Maintain public‑benefit language:</strong> stress democratization of AI, empowerment, and inclusive development.</li>
+                    <li><strong>Engage influencers:</strong> TEC members, VCs, industry leaders, alumni, and NGOs for endorsements and co‑ownership.</li>
+                  </ul>
+
+                  <h3>Influence Levers</h3>
+                  <ul>
+                    <li>Budget recommendations (TEC influence over education allocations).</li>
+                    <li>Direct advisory role to the Chief Minister on education policy.</li>
+                    <li>Agenda‑setting via TEC work plan and policy papers.</li>
+                    <li>Significant media voice shaping the public narrative around education reforms.</li>
+                  </ul>
+
+                  <p>
+                    Overall, the ChatGPT file doubles as both an <strong>intelligence brief</strong> and a
+                    <strong>concrete playbook</strong> for pitching, including wording suggestions, timing
+                    guidance, and influencer‑engagement tactics.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <aside class="card" aria-label="ChatGPT quick facts">
+              <div class="card-header">
+                <div class="card-section-title">ChatGPT Snapshot</div>
+              </div>
+              <div class="card-body">
+                <ul class="sidebar-list">
+                  <li>
+                    <strong>Document Type</strong>
+                    Executive intelligence brief + practical strategy guide.
+                  </li>
+                  <li>
+                    <strong>Primary Strength</strong>
+                    Turns background research into <em>actionable messaging</em> and pitch tactics.
+                  </li>
+                  <li>
+                    <strong>Emphasis</strong>
+                    How to talk to Murali, when, with whom, and exactly what to highlight.
+                  </li>
+                  <li>
+                    <strong>Typical Use</strong>
+                    Drafting presentations, one‑pagers, and talking points for high‑level meetings.
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Compiled from three attached PDFs: <strong>perplexity.pdf</strong>, <strong>grok.pdf</strong>, and
+      <strong>chatgpt.pdf</strong>. Content condensed and organized into model‑specific tabs.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-button');
+      const panels = {
+        perplexity: document.getElementById('panel-perplexity'),
+        grok: document.getElementById('panel-grok'),
+        chatgpt: document.getElementById('panel-chatgpt')
+      };
+
+      function activateTab(name) {
+        tabs.forEach(btn => {
+          const isActive = btn.dataset.tab === name;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.tabIndex = isActive ? 0 : -1;
+        });
+
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (!panel) return;
+          const show = key === name;
+          panel.hidden = !show;
+          if (show) {
+            panel.removeAttribute('aria-hidden');
+          } else {
+            panel.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.dataset.tab);
+        });
+
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const idx = Array.prototype.indexOf.call(tabs, btn);
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const next = (idx + dir + tabs.length) % tabs.length;
+            tabs[next].focus();
+            activateTab(tabs[next].dataset.tab);
+          }
+        });
+      });
+
+      activateTab('perplexity');
+    })();
+  </script>
+</body>
+</html>
